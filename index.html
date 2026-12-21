@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER//ARCADE | Interactive Cybersecurity & IT Simulator</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-card-alt: #0f172a;
+      --border: #1e293b;
+      --border-light: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.4);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --info: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+    }
+
+    /* Top Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-pill:hover {
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .mode-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #042f2e;
+    }
+
+    .mode-pill span.tag {
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.85;
+      text-transform: uppercase;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rating-bar-wrap {
+      position: relative;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .rating-bar-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, var(--accent), #34d399);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .rating-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .rating-sub .target {
+      color: var(--warning);
+    }
+
+    /* Sub-Toolbar */
+    .sub-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .sub-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-reset {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    /* Main Stage Card */
+    .stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .arcade-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .stage-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Game Panels */
+    .panel-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    /* Phish Blitz UI */
+    .phish-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--warning);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .email-card {
+      background: #0b1120;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .email-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+
+    .email-sender {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .email-addr {
+      color: var(--text-secondary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .email-subject {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .email-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .email-link-preview {
+      background: #111827;
+      border: 1px dashed var(--border-light);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--info);
+      word-break: break-all;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-action {
+      padding: 13px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.99);
+    }
+
+    .btn-legit {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-legit:hover {
+      background: var(--accent);
+      color: #042f2e;
+    }
+
+    .btn-phish {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    .btn-phish:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #042f2e;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Feedback Box */
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.good {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #a7f3d0;
+    }
+
+    .feedback-banner.bad {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    /* Breach Sim UI */
+    .meters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .meters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meter-card {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .meter-track {
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .breach-prompt {
+      background: #0b1120;
+      border-left: 3px solid var(--warning);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .breach-step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--warning);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .breach-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: #0b1120;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Hash Lab UI */
+    .hash-input-wrap {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hash-input {
+      flex: 1;
+      min-width: 240px;
+      background: #0b1120;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .hash-input:focus {
+      border-color: var(--accent);
+    }
+
+    .hash-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .hash-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hash-metric-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .hash-metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hash-metric-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .gpu-sim-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kbd {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="brand-eyebrow">CYBER//ARCADE</div>
+        <h1 class="brand-title">Interactive Cyber &amp; IT Simulator</h1>
+      </div>
+      <div class="mode-pills">
+        <button class="mode-pill active" data-mode="phish" onclick="switchMode('phish')">
+          Phish Blitz <span class="tag">60s</span>
+        </button>
+        <button class="mode-pill" data-mode="breach" onclick="switchMode('breach')">
+          Breach Sim <span class="tag">IR</span>
+        </button>
+        <button class="mode-pill" data-mode="hash" onclick="switchMode('hash')">
+          Hash Lab <span class="tag">Entropy</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Stat Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Arcade Rating (<span id="rankLabel">Tier 1 Analyst</span>)</span>
+          <span class="stat-value" id="ratingVal">1200</span>
+        </div>
+        <div class="rating-bar-wrap">
+          <div class="rating-bar-fill" id="ratingFill"></div>
+        </div>
+        <div class="rating-sub">
+          <span>BASE 1000</span>
+          <span class="target">2500 CISO TIER</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Detection Rate</div>
+        <div class="stat-value" id="accuracyVal">0%</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Best Streak</div>
+        <div class="stat-value" id="streakVal">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Cases Solved</div>
+        <div class="stat-value" id="solvedVal">0</div>
+      </div>
+    </section>
+
+    <!-- Sub-toolbar -->
+    <div class="sub-bar">
+      <div class="sub-tabs" id="subTabs">
+        <button class="sub-tab active" onclick="setScenarioFilter('all', this)">All Scenarios</button>
+        <button class="sub-tab" onclick="setScenarioFilter('email', this)">Email &amp; Spoofing</button>
+        <button class="sub-tab" onclick="setScenarioFilter('cloud', this)">Cloud &amp; MFA</button>
+      </div>
+      <div class="sub-controls">
+        <button class="btn-reset" onclick="resetAllStats()">Reset Progress</button>
+      </div>
+    </div>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage">
+      <!-- MODE 1: PHISH BLITZ -->
+      <div id="mode-phish">
+        <div class="stage-header">
+          <div class="arcade-badge">Arcade Mode &bull; 60 Seconds</div>
+          <h2 class="stage-title">Phish &amp; Spoof Speed Blitz</h2>
+          <p class="stage-desc">Inspect sender headers, hover links, and lures before the clock hits zero. High Score: <strong id="phishHighScore" style="color:var(--text-primary)">0</strong></p>
+        </div>
+
+        <div class="panel-box">
+          <div class="phish-meta-bar">
+            <span>Round Score: <strong id="phishScore" style="color:var(--accent)">0</strong> &bull; Streak: <strong id="phishCurrentStreak">0x</strong></span>
+            <span class="timer-pill" id="phishTimer">60s READY</span>
+          </div>
+
+          <div class="email-card" id="emailCard">
+            <div class="email-header-row">
+              <div>
+                <span class="email-sender" id="emailSender">Microsoft 365 Security</span>
+                <span class="email-addr" id="emailAddr">&lt;security-alert@rnicrosoft-support.com&gt;</span>
+              </div>
+              <span class="email-addr" id="emailTypeTag">EXTERNAL EMAIL</span>
+            </div>
+            <div class="email-subject" id="emailSubject">Action Required: Unusual sign-in activity detected</div>
+            <div class="email-body" id="emailBody">We detected a login attempt from an unrecognized device. Verify your session within 30 minutes to prevent automatic mailbox suspension.</div>
+            <div class="email-link-preview" id="emailLink">Hover Target: https://rnicrosoft-support.com</div>
+          </div>
+
+          <div class="action-row" id="phishControls">
+            <button class="btn-action btn-legit" onclick="answerPhish(false)">[1] Legitimate</button>
+            <button class="btn-action btn-phish" onclick="answerPhish(true)">[2] Phishing / Malicious</button>
+          </div>
+
+          <div style="text-align:center; margin-top:14px;" id="phishStartWrap">
+            <button class="btn-primary" id="phishStartBtn" onclick="startPhishBlitz()">Start 60s Blitz</button>
+          </div>
+
+          <div class="feedback-banner" id="phishFeedback"></div>
+        </div>
+      </div>
+
+      <!-- MODE 2: BREACH SIM -->
+      <div id="mode-breach" class="hidden">
+        <div class="stage-header">
+          <div class="arcade-badge">Incident Command &bull; Live Triage</div>
+          <h2 class="stage-title">Breach Survival Simulator</h2>
+          <p class="stage-desc">Make 4 rapid containment decisions to stop an active attack without crashing production.</p>
+        </div>
+
+        <div class="panel-box">
+          <div class="meters-grid">
+            <div class="meter-card">
+              <div class="meter-head"><span>System Uptime</span><span id="mUptimeVal">100%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="mUptimeBar" style="width:100%; background:var(--accent);"></div></div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-head"><span>Containment</span><span id="mContainVal">10%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="mContainBar" style="width:10%; background:var(--info);"></div></div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-head"><span>Exec &amp; Legal Risk</span><span id="mRiskVal">20%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="mRiskBar" style="width:20%; background:var(--warning);"></div></div>
+            </div>
+          </div>
+
+          <div class="breach-prompt">
+            <div class="breach-step-tag" id="breachStepTag">Scenario 1 &bull; Turn 1 of 4</div>
+            <div class="breach-text" id="breachText"></div>
+          </div>
+
+          <div class="choice-list" id="breachChoices"></div>
+          <div class="feedback-banner" id="breachFeedback"></div>
+        </div>
+      </div>
+
+      <!-- MODE 3: HASH LAB -->
+      <div id="mode-hash" class="hidden">
+        <div class="stage-header">
+          <div class="arcade-badge">Cryptographic Sandbox &bull; Client-Side Only</div>
+          <h2 class="stage-title">Password Entropy &amp; GPU Speed Lab</h2>
+          <p class="stage-desc">Type any fake test password (never use a real password) to inspect entropy bits and offline GPU crack estimates.</p>
+        </div>
+
+        <div class="panel-box">
+          <div class="hash-input-wrap">
+            <input type="text" class="hash-input" id="hashInput" value="Summer2026!" oninput="analyzePassword()" placeholder="Type a sample test password..." />
+            <button class="btn-primary" onclick="generateStrongSample()">Generate Passphrase</button>
+          </div>
+
+          <div class="hash-metrics">
+            <div class="hash-metric-box">
+              <div class="hash-metric-label">Entropy Score</div>
+              <div class="hash-metric-val" id="entropyBits">65 bits</div>
+            </div>
+            <div class="hash-metric-box">
+              <div class="hash-metric-label">Offline GPU Rig (100B/s)</div>
+              <div class="hash-metric-val" id="crackTime" style="color:var(--warning)">4 Hours</div>
+            </div>
+            <div class="hash-metric-box">
+              <div class="hash-metric-label">Character Pool</div>
+              <div class="hash-metric-val" id="charPool" style="color:var(--info)">94 chars</div>
+            </div>
+          </div>
+
+          <div class="gpu-sim-box" id="hashAnalysisBox">
+            <strong>Analyst Breakdown:</strong> Common capital + word + year + symbol patterns are targeted first by rule-based GPU wordlists. Adding 6+ random characters increases keyspace exponentially.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Built for IT Support, SOC Analysts &amp; Security Students &bull; 100% Client-Side</span>
+      <span>Shortcuts: <span class="kbd">1</span> Legit &nbsp; <span class="kbd">2</span> Phish &nbsp; <span class="kbd">Space</span> Start Blitz</span>
+    </footer>
+  </div>
+
+  <script>
+    const phishItems = [
+      {
+        cat: "email",
+        sender: "Microsoft 365 Security",
+        addr: "<security-alert@rnicrosoft-support.com>",
+        tag: "EXTERNAL EMAIL",
+        subject: "Action Required: Unusual sign-in activity detected",
+        body: "We detected a login attempt from an unrecognized device. Verify your session within 30 minutes to prevent automatic mailbox suspension.",
+        link: "Hover Target: https://rnicrosoft-support.com",
+        isPhish: true,
+        why: "Typosquatted domain ('rnicrosoft' instead of 'microsoft') paired with a 30-minute suspension threat."
+      },
+      {
+        cat: "email",
+        sender: "GitHub Notifications",
+        addr: "<notifications@github.com>",
+        tag: "VERIFIED SENDER",
+        subject: "[SEC-DRILL] Dependabot alert: Low severity vulnerability",
+        body: "Dependabot opened pull request #14 to update an indirect dependency in your public repository.",
+        link: "Hover Target: https://github.com",
+        isPhish: false,
+        why: "Authentic github.com domain and standard repository maintenance notification."
+      },
+      {
+        cat: "cloud",
+        sender: "Okta Push Notification",
+        addr: "SSO Identity Guard",
+        tag: "MOBILE MFA PROMPT",
+        subject: "MFA Approval Request from Frankfurt, Germany",
+        body: "You are not currently logging in, and your phone vibrates with an unexpected MFA push notification at 11:40 PM.",
+        link: "Prompt Source: Okta Verify Push API",
+        isPhish: true,
+        why: "Classic MFA fatigue attack. An attacker already has the password and is spamming pushes hoping you tap Approve."
+      },
+      {
+        cat: "email",
+        sender: "Payroll & HR Portal",
+        addr: "<hr-updates@corp-benefits-portal.net>",
+        tag: "EXTERNAL EMAIL",
+        subject: "Updated 2026 Bonus Structure.pdf.exe",
+        body: "Please review the attached compensation schedule and sign the acknowledgment form before Friday.",
+        link: "Attachment: Bonus_Schedule_2026.pdf.exe (1.4 MB)",
+        isPhish: true,
+        why: "Double file extension (.pdf.exe) masquerading as a document to execute malware."
+      },
+      {
+        cat: "cloud",
+        sender: "AWS Billing Alerts",
+        addr: "<no-reply-aws@amazon.com>",
+        tag: "VERIFIED SENDER",
+        subject: "AWS Budget Notification: Monthly Free Tier Threshold",
+        body: "Your AWS account has reached 85% of your configured $5.00 monthly budget alert threshold.",
+        link: "Hover Target: https://amazon.com",
+        isPhish: false,
+        why: "Legitimate amazon.com sender and official amazon.com billing URL."
+      },
+      {
+        cat: "email",
+        sender: "IT Help Desk",
+        addr: "<support@company-helpdesk.com>",
+        tag: "REPLY-TO MISMATCH",
+        subject: "Mandatory VPN Certificate Renewal",
+        body: "All remote staff must re-authenticate their Cisco AnyConnect token using the portal below.",
+        link: "Reply-To: admin-capture@protonmail.com | Link: http://185.220.101",
+        isPhish: true,
+        why: "Raw unencrypted IP address link and suspicious external Reply-To address."
+      },
+      {
+        cat: "cloud",
+        sender: "Google Cloud Security",
+        addr: "<cloud-noreply@google.com>",
+        tag: "VERIFIED SENDER",
+        subject: "Service Account Key Created in Project prod-core",
+        body: "An IAM service account key was generated by admin@company.com. If this was expected, no action is required.",
+        link: "Hover Target: https://google.com",
+        isPhish: false,
+        why: "Genuine google.com security audit alert pointing directly to the official GCP console."
+      },
+      {
+        cat: "email",
+        sender: "DocuSign Envelope",
+        addr: "<dse@docusign-viewers.org>",
+        tag: "EXTERNAL EMAIL",
+        subject: "CEO Wire Authorization Pending Your Signature",
+        body: "Urgent vendor settlement requires immediate review. Enter your Microsoft SSO credentials to unlock the envelope.",
+        link: "Hover Target: https://docusign-viewers.org",
+        isPhish: true,
+        why: "Fake domain ('docusign-viewers.org') harvesting Microsoft SSO credentials."
+      },
+      {
+        cat: "email",
+        sender: "Zoom Video Communications",
+        addr: "<no-reply@zoom.us>",
+        tag: "VERIFIED SENDER",
+        subject: "Cloud Recording Available: Weekly SOC Standup",
+        body: "Your cloud recording from today's meeting is ready to view in your Zoom portal.",
+        link: "Hover Target: https://zoom.us",
+        isPhish: false,
+        why: "Official zoom.us subdomain and standard meeting recording alert."
+      },
+      {
+        cat: "cloud",
+        sender: "Slack Security Bot",
+        addr: "Workspace App",
+        tag: "DIRECT MESSAGE",
+        subject: "New OAuth App Requested Read Access to All DMs",
+        body: "A third-party app named 'AI Note Taker Pro' wants permission to read private channels and direct messages.",
+        link: "OAuth Scope: channels:history, im:read, files:read",
+        isPhish: true,
+        why: "Illusion/OAuth consent phishing requesting excessive read permissions across private messages."
+      }
+    ];
+
+    const breachSteps = [
+      {
+        step: "Turn 1 of 4 • Initial Detection (Friday 4:50 PM)",
+        text: "EDR alerts trigger on 14 endpoints in Finance: rapid file renaming (.locked) and outbound SMB scanning from workstation FIN-04.",
+        choices: [
+          {
+            label: "Network-isolate FIN-04 and the 14 affected hosts via EDR immediately",
+            uptime: -10, contain: +35, risk: -5,
+            note: "Strong move. Rapid containment stops lateral SMB spread while keeping memory intact for forensics."
+          },
+          {
+            label: "Shut down the entire company core data center and email servers",
+            uptime: -55, contain: +40, risk: +25,
+            note: "Over-reaction. Ransomware is isolated to Finance, so taking down unaffected prod servers causes unnecessary outage."
+          },
+          {
+            label: "Wait 45 minutes to monitor what C2 domain the malware contacts",
+            uptime: -35, contain: -10, risk: +35,
+            note: "Too slow. Ransomware encrypts thousands of files per minute; containment always beats passive observation here."
+          }
+        ]
+      },
+      {
+        step: "Turn 2 of 4 • Identity & Persistence Check",
+        text: "Logs show the attacker compromised a local admin service account using Kerberoasting and is attempting to reach the Domain Controller.",
+        choices: [
+          {
+            label: "Disable the compromised service account and force a KRBTGT reset plan",
+            uptime: -5, contain: +30, risk: -10,
+            note: "Textbook Active Directory defense. Cutting off the privileged token stops Domain Admin escalation."
+          },
+          {
+            label: "Ask Finance users over Slack to change their own passwords",
+            uptime: 0, contain: +5, risk: +20,
+            note: "Ineffective. The attacker holds a privileged service account, not just standard user logins."
+          }
+        ]
+      },
+      {
+        step: "Turn 3 of 4 • Backup & Recovery Verification",
+        text: "Finance needs their shared ledger restored by Monday morning. You check your backup infrastructure.",
+        choices: [
+          {
+            label: "Verify immutable offline snapshots are clean before restoring to a sandbox VLAN",
+            uptime: +10, contain: +25, risk: -10,
+            note: "Correct. Restoring into an isolated VLAN first ensures no dormant backdoors are re-introduced."
+          },
+          {
+            label: "Immediately restore backups directly over the infected Finance drives",
+            uptime: +5, contain: -25, risk: +25,
+            note: "Risky. Restoring before full eradication allows the active payload to re-encrypt the fresh backups."
+          }
+        ]
+      },
+      {
+        step: "Turn 4 of 4 • Executive & Legal Briefing",
+        text: "The CFO asks if customer PII was exfiltrated and whether you should pay the ransom note left on FIN-04.",
+        choices: [
+          {
+            label: "Check firewall egress volume logs first and brief Legal before any external contact",
+            uptime: 0, contain: +10, risk: -15,
+            note: "Incident Complete! Checking egress logs determines breach notification laws, and Legal handles external comms."
+          },
+          {
+            label: "Email the attacker's Tor address immediately to negotiate a discount",
+            uptime: 0, contain: 0, risk: +40,
+            note: "Never contact threat actors without Legal counsel and executive authorization."
+          }
+        ]
+      }
+    ];
+
+    let state = {
+      rating: 1200,
+      correct: 0,
+      attempts: 0,
+      bestStreak: 0,
+      phishHigh: 0,
+      filter: "all"
+    };
+
+    let phishRuntime = {
+      active: false,
+      timeLeft: 60,
+      score: 0,
+      streak: 0,
+      timerId: null,
+      currentItem: phishItems[0]
+    };
+
+    let breachRuntime = {
+      turn: 0,
+      uptime: 100,
+      contain: 10,
+      risk: 20
+    };
+
+    function loadState() {
+      const saved = localStorage.getItem("cyber_arcade_v1");
+      if (saved) {
+        try {
+          state = { ...state, ...JSON.parse(saved) };
+        } catch (e) {}
+      }
+      renderTopStats();
+    }
+
+    function saveState() {
+      localStorage.setItem("cyber_arcade_v1", JSON.stringify(state));
+      renderTopStats();
+    }
+
+    function renderTopStats() {
+      document.getElementById("ratingVal").textContent = state.rating;
+      const acc = state.attempts === 0 ? 0 : Math.round((state.correct / state.attempts) * 100);
+      document.getElementById("accuracyVal").textContent = acc + "%";
+      document.getElementById("streakVal").textContent = state.bestStreak;
+      document.getElementById("solvedVal").textContent = state.correct;
+      document.getElementById("phishHighScore").textContent = state.phishHigh;
+
+      let rank = "Tier 1 Analyst";
+      if (state.rating >= 2500) rank = "CISO Tier";
+      else if (state.rating >= 2000) rank = "Incident Commander";
+      else if (state.rating >= 1500) rank = "SOC Analyst II";
+      document.getElementById("rankLabel").textContent = rank;
+
+      const pct = Math.min(100, Math.max(8, ((state.rating - 1000) / 1500) * 100));
+      document.getElementById("ratingFill").style.width = pct + "%";
+    }
+
+    function switchMode(mode) {
+      document.querySelectorAll(".mode-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.getElementById("mode-phish").classList.toggle("hidden", mode !== "phish");
+      document.getElementById("mode-breach").classList.toggle("hidden", mode !== "breach");
+      document.getElementById("mode-hash").classList.toggle("hidden", mode !== "hash");
+
+      if (mode === "breach") initBreachSim();
+      if (mode === "hash") analyzePassword();
+    }
+
+    function setScenarioFilter(filter, btn) {
+      state.filter = filter;
+      document.querySelectorAll(".sub-tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      nextPhishCard();
+    }
+
+    function getFilteredPhish() {
+      if (state.filter === "all") return phishItems;
+      return phishItems.filter(i => i.cat === state.filter);
+    }
+
+    function nextPhishCard() {
+      const pool = getFilteredPhish();
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && pick === phishRuntime.currentItem) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      phishRuntime.currentItem = pick;
+      document.getElementById("emailSender").textContent = pick.sender;
+      document.getElementById("emailAddr").textContent = pick.addr;
+      document.getElementById("emailTypeTag").textContent = pick.tag;
+      document.getElementById("emailSubject").textContent = pick.subject;
+      document.getElementById("emailBody").textContent = pick.body;
+      document.getElementById("emailLink").textContent = pick.link;
+    }
+
+    function startPhishBlitz() {
+      clearInterval(phishRuntime.timerId);
+      phishRuntime.active = true;
+      phishRuntime.timeLeft = 60;
+      phishRuntime.score = 0;
+      phishRuntime.streak = 0;
+      document.getElementById("phishScore").textContent = "0";
+      document.getElementById("phishCurrentStreak").textContent = "0x";
+      document.getElementById("phishStartWrap").classList.add("hidden");
+      document.getElementById("phishFeedback").classList.remove("show");
+      nextPhishCard();
+
+      const timerEl = document.getElementById("phishTimer");
+      timerEl.textContent = "60s LIVE";
+
+      phishRuntime.timerId = setInterval(() => {
+        phishRuntime.timeLeft--;
+        timerEl.textContent = phishRuntime.timeLeft + "s LIVE";
+        if (phishRuntime.timeLeft <= 0) {
+          endPhishBlitz();
+        }
+      }, 1000);
+    }
+
+    function endPhishBlitz() {
+      clearInterval(phishRuntime.timerId);
+      phishRuntime.active = false;
+      document.getElementById("phishTimer").textContent = "TIME UP";
+      document.getElementById("phishStartBtn").textContent = "Play Again (60s)";
+      document.getElementById("phishStartWrap").classList.remove("hidden");
+
+      if (phishRuntime.score > state.phishHigh) {
+        state.phishHigh = phishRuntime.score;
+      }
+      saveState();
+
+      const fb = document.getElementById("phishFeedback");
+      fb.className = "feedback-banner show good";
+      fb.innerHTML = `<strong>Round Complete!</strong> Final Blitz Score: <strong>${phishRuntime.score}</strong>. Share your score or start another 60-second run.`;
+    }
+
+    function answerPhish(userSaysPhish) {
+      const item = phishRuntime.currentItem;
+      const isRight = userSaysPhish === item.isPhish;
+      const fb = document.getElementById("phishFeedback");
+
+      state.attempts++;
+      if (isRight) {
+        state.correct++;
+        phishRuntime.streak++;
+        if (phishRuntime.streak > state.bestStreak) state.bestStreak = phishRuntime.streak;
+        const pts = 100 * Math.min(5, phishRuntime.streak);
+        phishRuntime.score += pts;
+        state.rating += 25;
+        fb.className = "feedback-banner show good";
+        fb.innerHTML = `<strong>Correct (+${pts} pts):</strong> ${item.why}`;
+      } else {
+        phishRuntime.streak = 0;
+        state.rating = Math.max(1000, state.rating - 15);
+        fb.className = "feedback-banner show bad";
+        fb.innerHTML = `<strong>Missed:</strong> ${item.why}`;
+      }
+
+      document.getElementById("phishScore").textContent = phishRuntime.score;
+      document.getElementById("phishCurrentStreak").textContent = phishRuntime.streak + "x";
+      saveState();
+      nextPhishCard();
+    }
+
+    /* Breach Sim Logic */
+    function initBreachSim() {
+      breachRuntime = { turn: 0, uptime: 100, contain: 10, risk: 20 };
+      document.getElementById("breachFeedback").classList.remove("show");
+      renderBreachTurn();
+    }
+
+    function renderBreachTurn() {
+      document.getElementById("mUptimeVal").textContent = breachRuntime.uptime + "%";
+      document.getElementById("mUptimeBar").style.width = breachRuntime.uptime + "%";
+      document.getElementById("mContainVal").textContent = breachRuntime.contain + "%";
+      document.getElementById("mContainBar").style.width = breachRuntime.contain + "%";
+      document.getElementById("mRiskVal").textContent = breachRuntime.risk + "%";
+      document.getElementById("mRiskBar").style.width = breachRuntime.risk + "%";
+
+      const choicesEl = document.getElementById("breachChoices");
+      choicesEl.innerHTML = "";
+
+      if (breachRuntime.turn >= breachSteps.length) {
+        document.getElementById("breachStepTag").textContent = "Post-Incident Debrief Complete";
+        let grade = "A (Clean Containment)";
+        if (breachRuntime.uptime < 50 || breachRuntime.risk > 60) grade = "C (High Business Impact)";
+        else if (breachRuntime.contain < 70) grade = "B (Contained With Gaps)";
+
+        document.getElementById("breachText").innerHTML = `<strong>Incident Grade: ${grade}</strong><br>Final Metrics: ${breachRuntime.uptime}% Uptime &bull; ${breachRuntime.contain}% Containment &bull; ${breachRuntime.risk}% Legal Risk.`;
+        const replay = document.createElement("button");
+        replay.className = "btn-primary";
+        replay.textContent = "Run Another Incident Scenario";
+        replay.onclick = initBreachSim;
+        choicesEl.appendChild(replay);
+        return;
+      }
+
+      const current = breachSteps[breachRuntime.turn];
+      document.getElementById("breachStepTag").textContent = current.step;
+      document.getElementById("breachText").textContent = current.text;
+
+      current.choices.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          breachRuntime.uptime = Math.max(0, Math.min(100, breachRuntime.uptime + c.uptime));
+          breachRuntime.contain = Math.max(0, Math.min(100, breachRuntime.contain + c.contain));
+          breachRuntime.risk = Math.max(0, Math.min(100, breachRuntime.risk + c.risk));
+          breachRuntime.turn++;
+
+          state.attempts++;
+          if (c.contain > 0 && c.risk <= 10) {
+            state.correct++;
+            state.rating += 40;
+          }
+          saveState();
+
+          const fb = document.getElementById("breachFeedback");
+          fb.className = "feedback-banner show " + (c.risk > 15 ? "bad" : "good");
+          fb.innerHTML = `<strong>Command Log:</strong> ${c.note}`;
+          renderBreachTurn();
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    /* Hash Lab Logic */
+    function analyzePassword() {
+      const pw = document.getElementById("hashInput").value || "";
+      let pool = 0;
+      if (/[a-z]/.test(pw)) pool += 26;
+      if (/[A-Z]/.test(pw)) pool += 26;
+      if (/[0-9]/.test(pw)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;
+
+      const bits = pool === 0 ? 0 : Math.round(pw.length * Math.log2(pool));
+      document.getElementById("entropyBits").textContent = bits + " bits";
+      document.getElementById("charPool").textContent = pool + " chars";
+
+      const timeEl = document.getElementById("crackTime");
+      const box = document.getElementById("hashAnalysisBox");
+
+      if (pw.length === 0) {
+        timeEl.textContent = "Instant";
+        timeEl.style.color = "var(--danger)";
+        box.innerHTML = "<strong>Analyst Breakdown:</strong> Enter a sample string above to calculate keyspace entropy.";
+        return;
+      }
+
+      if (bits < 45) {
+        timeEl.textContent = "< 2 Seconds";
+        timeEl.style.color = "var(--danger)";
+        box.innerHTML = "<strong>Analyst Breakdown:</strong> Vulnerable to instant offline GPU dictionary and brute-force attacks. Length is below modern NIST minimums.";
+      } else if (bits < 70) {
+        timeEl.textContent = "4 Hours";
+        timeEl.style.color = "var(--warning)";
+        box.innerHTML = "<strong>Analyst Breakdown:</strong> Predictable capitalization + digits + trailing symbol patterns are cracked quickly using hashcat rule mutations.";
+      } else if (bits < 95) {
+        timeEl.textContent = "420 Years";
+        timeEl.style.color = "var(--accent)";
+        box.innerHTML = "<strong>Analyst Breakdown:</strong> Strong keyspace. Resists offline GPU brute-force clusters when paired with slow hashing (Argon2id / bcrypt).";
+      } else {
+        timeEl.textContent = "Millions of Years";
+        timeEl.style.color = "var(--accent)";
+        box.innerHTML = "<strong>Analyst Breakdown:</strong> High-entropy passphrase. Virtually immune to offline brute-force exhaustion; pair with phishing-resistant MFA.";
+      }
+    }
+
+    function generateStrongSample() {
+      const words = ["cobalt", "falcon", "granite", "vertex", "cipher", "horizon", "bunker", "quartz", "signal", "ember"];
+      const pick = () => words[Math.floor(Math.random() * words.length)];
+      const num = Math.floor(10 + Math.random() * 89);
+      document.getElementById("hashInput").value = `${pick()}-${pick()}-${pick()}-${num}`;
+      analyzePassword();
+    }
+
+    function resetAllStats() {
+      localStorage.removeItem("cyber_arcade_v1");
+      state = { rating: 1200, correct: 0, attempts: 0, bestStreak: 0, phishHigh: 0, filter: "all" };
+      renderTopStats();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement.tagName === "INPUT") return;
+      if (e.key === "1") answerPhish(false);
+      if (e.key === "2") answerPhish(true);
+      if (e.code === "Space" && !document.getElementById("mode-phish").classList.contains("hidden")) {
+        e.preventDefault();
+        startPhishBlitz();
+      }
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
