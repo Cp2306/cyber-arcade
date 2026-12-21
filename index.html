@@ -362,6 +362,12 @@
   footer span strong {
     color: var(--emerald);
   }
+
+  @media (min-width: 820px) {
+    footer span {
+      white-space: nowrap;
+    }
+  }
 </style>
 </head>
 <body>
@@ -370,7 +376,7 @@
   <header>
     <div class="brand">
       <h1>CYBER<span>//</span>ARCADE</h1>
-      <p>Fast security drills built for students, analysts, and defenders.</p>
+      <p>Fast, interactive security drills to sharpen your threat triage and defense.</p>
     </div>
     <div class="hud">
       <div class="hud-item">
@@ -481,7 +487,7 @@
 
 <footer>
   <span><strong>CYBER//ARCADE</strong> &bull; Built for everyone in cybersecurity</span>
-  <span>600 Randomized Scenarios &bull; Zero Backend &bull; Pure Client-Side</span>
+  <span>6 Mini-Games &bull; 600 Unique Scenarios &bull; Enter Shortcut</span>
 </footer>
 
 <script src="questions.js"></script>
@@ -670,6 +676,17 @@ function nextQuestion() {
   }
   renderQuestion();
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const gameView = document.getElementById('gameView');
+    const nextBtn = document.getElementById('nextBtn');
+    if (gameView.classList.contains('active') && nextBtn.classList.contains('show')) {
+      e.preventDefault();
+      nextQuestion();
+    }
+  }
+});
 
 function escapeHTML(str) {
   return str.replace(/[&<>'"]/g, tag => ({
