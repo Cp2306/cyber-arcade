@@ -10,8 +10,10 @@
     --card: #0e1624;
     --card-hover: #131e31;
     --border: #1e2d45;
-    --emerald: #10b981;
-    --emerald-glow: rgba(16, 185, 129, 0.28);
+    --accent: #10b981;
+    --accent-glow: rgba(16, 185, 129, 0.28);
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --accent-border: rgba(16, 185, 129, 0.35);
     --amber: #f59e0b;
     --danger: #ef4444;
     --info: #38bdf8;
@@ -26,7 +28,7 @@
   body {
     background-color: var(--bg);
     background-image: 
-      radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 15% 15%, var(--accent-soft) 0%, transparent 42%),
       radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 40%),
       linear-gradient(rgba(30, 45, 69, 0.15) 1px, transparent 1px),
       linear-gradient(90deg, rgba(30, 45, 69, 0.15) 1px, transparent 1px);
@@ -38,6 +40,7 @@
     flex-direction: column;
     align-items: center;
     padding: 2rem 1rem;
+    transition: background-color 0.25s ease;
   }
 
   .container {
@@ -65,8 +68,9 @@
   }
 
   .brand h1 span {
-    color: var(--emerald);
-    text-shadow: 0 0 16px var(--emerald-glow);
+    color: var(--accent);
+    text-shadow: 0 0 16px var(--accent-glow);
+    transition: color 0.2s ease, text-shadow 0.2s ease;
   }
 
   .brand p {
@@ -79,7 +83,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.85rem;
+    gap: 0.8rem;
     background: var(--card);
     border: 1px solid var(--border);
     padding: 0.65rem 1rem;
@@ -91,7 +95,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 62px;
+    min-width: 58px;
   }
 
   .hud-label {
@@ -103,7 +107,8 @@
   .hud-val {
     font-size: 1.12rem;
     font-weight: bold;
-    color: var(--emerald);
+    color: var(--accent);
+    transition: color 0.2s ease;
   }
 
   .mult-badge {
@@ -111,9 +116,9 @@
     font-weight: bold;
     padding: 0.2rem 0.45rem;
     border-radius: 5px;
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--emerald);
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
   }
 
   .mult-badge.hot {
@@ -132,6 +137,7 @@
 
   .hud-controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.45rem;
     border-left: 1px solid var(--border);
     padding-left: 0.75rem;
@@ -150,14 +156,14 @@
   }
 
   .btn-hud:hover {
-    border-color: var(--info);
+    border-color: var(--accent);
     color: var(--text);
   }
 
   .btn-hud.active {
-    border-color: var(--amber);
-    color: var(--amber);
-    background: rgba(245, 158, 11, 0.12);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .btn-hud.reset:hover {
@@ -188,9 +194,9 @@
 
   .game-card:hover {
     background: var(--card-hover);
-    border-color: var(--emerald);
+    border-color: var(--accent);
     transform: translateY(-4px);
-    box-shadow: 0 10px 30px -10px var(--emerald-glow);
+    box-shadow: 0 10px 30px -10px var(--accent-glow);
   }
 
   .tag {
@@ -199,11 +205,12 @@
     font-size: 0.72rem;
     padding: 0.25rem 0.6rem;
     border-radius: 6px;
-    background: rgba(16, 185, 129, 0.12);
-    color: var(--emerald);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
     margin-bottom: 1rem;
     width: fit-content;
+    transition: all 0.2s ease;
   }
 
   .game-card h2 {
@@ -231,8 +238,9 @@
   }
 
   .play-cta {
-    color: var(--emerald);
+    color: var(--accent);
     font-weight: bold;
+    transition: color 0.2s ease;
   }
 
   .panel {
@@ -248,8 +256,8 @@
   .panel.active { display: block; }
 
   .panel.flash-ok {
-    box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
-    border-color: var(--emerald);
+    box-shadow: 0 0 28px var(--accent-glow);
+    border-color: var(--accent);
   }
 
   .panel.shake-bad {
@@ -304,7 +312,6 @@
     font-size: 0.95rem;
   }
 
-  /* Blitz Timer Bar */
   .timer-wrap {
     width: 100%;
     height: 7px;
@@ -321,7 +328,7 @@
   .timer-bar {
     height: 100%;
     width: 100%;
-    background: var(--emerald);
+    background: var(--accent);
     transition: width 0.1s linear, background-color 0.2s ease;
   }
 
@@ -390,7 +397,7 @@
   }
 
   .btn-choice:hover:not(:disabled) {
-    border-color: var(--emerald);
+    border-color: var(--accent);
     background: #16243d;
     transform: translateY(-2px);
   }
@@ -407,7 +414,7 @@
     border-radius: 5px;
     background: #070b14;
     border: 1px solid var(--border);
-    color: var(--emerald);
+    color: var(--accent);
     flex-shrink: 0;
     margin-top: 0.1rem;
   }
@@ -423,9 +430,9 @@
 
   .feedback.show { display: block; }
   .feedback.ok {
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid var(--emerald);
-    color: #a7f3d0;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--text);
   }
   .feedback.bad {
     background: rgba(239, 68, 68, 0.12);
@@ -435,7 +442,7 @@
 
   .btn-next {
     margin-top: 1rem;
-    background: var(--emerald);
+    background: var(--accent);
     color: #04130d;
     border: none;
     padding: 0.72rem 1.4rem;
@@ -448,7 +455,6 @@
 
   .btn-next.show { display: inline-block; }
 
-  /* Floating Points Popup */
   .float-pts {
     position: fixed;
     top: 18%;
@@ -457,8 +463,8 @@
     font-family: var(--mono);
     font-size: 1.35rem;
     font-weight: bold;
-    color: var(--emerald);
-    text-shadow: 0 0 14px var(--emerald-glow);
+    color: var(--accent);
+    text-shadow: 0 0 14px var(--accent-glow);
     pointer-events: none;
     animation: floatUp 0.9s ease forwards;
     z-index: 99;
@@ -469,7 +475,6 @@
     100% { opacity: 0; transform: translate(-50%, -36px) scale(1.1); }
   }
 
-  /* 10-Round Sprint Summary Card */
   .sprint-card {
     text-align: center;
     padding: 1.5rem 1rem;
@@ -479,8 +484,8 @@
     font-family: var(--mono);
     font-size: 4rem;
     font-weight: bold;
-    color: var(--emerald);
-    text-shadow: 0 0 24px var(--emerald-glow);
+    color: var(--accent);
+    text-shadow: 0 0 24px var(--accent-glow);
     margin: 0.5rem 0;
   }
 
@@ -520,7 +525,7 @@
   }
 
   .btn-secondary:hover {
-    border-color: var(--emerald);
+    border-color: var(--accent);
   }
 
   footer {
@@ -540,7 +545,8 @@
   }
 
   footer span strong {
-    color: var(--emerald);
+    color: var(--accent);
+    transition: color 0.2s ease;
   }
 
   @media (min-width: 820px) {
@@ -573,6 +579,7 @@
       </div>
       <span class="mult-badge" id="multBadge">1X</span>
       <div class="hud-controls">
+        <button class="btn-hud active" id="themeToggle" onclick="cycleTheme()" title="Switch Arcade Color Theme">THEME: EMERALD</button>
         <button class="btn-hud" id="timerToggle" onclick="toggleTimer()" title="Toggle 15-Second Blitz Countdown">TIMER: OFF</button>
         <button class="btn-hud active" id="sfxToggle" onclick="toggleSFX()" title="Toggle Arcade Sound Effects">SFX: ON</button>
         <button class="btn-hud reset" onclick="resetScore()" title="Reset Score, Streak, and Best">RESET</button>
@@ -685,6 +692,78 @@
 
 <script src="questions.js"></script>
 <script>
+const THEMES = [
+  {
+    name: 'EMERALD',
+    bg: '#070b14',
+    card: '#0e1624',
+    cardHover: '#131e31',
+    border: '#1e2d45',
+    accent: '#10b981',
+    glow: 'rgba(16, 185, 129, 0.28)',
+    soft: 'rgba(16, 185, 129, 0.12)',
+    accentBorder: 'rgba(16, 185, 129, 0.35)'
+  },
+  {
+    name: 'CYAN',
+    bg: '#050a14',
+    card: '#0b1426',
+    cardHover: '#101d36',
+    border: '#1a2e4c',
+    accent: '#06b6d4',
+    glow: 'rgba(6, 182, 212, 0.3)',
+    soft: 'rgba(6, 182, 212, 0.12)',
+    accentBorder: 'rgba(6, 182, 212, 0.38)'
+  },
+  {
+    name: 'SYNTHWAVE',
+    bg: '#090714',
+    card: '#130f26',
+    cardHover: '#1b1536',
+    border: '#2d2254',
+    accent: '#c084fc',
+    glow: 'rgba(192, 132, 252, 0.32)',
+    soft: 'rgba(192, 132, 252, 0.14)',
+    accentBorder: 'rgba(192, 132, 252, 0.4)'
+  },
+  {
+    name: 'AMBER',
+    bg: '#0c0a09',
+    card: '#171412',
+    cardHover: '#211c19',
+    border: '#332b24',
+    accent: '#f59e0b',
+    glow: 'rgba(245, 158, 11, 0.3)',
+    soft: 'rgba(245, 158, 11, 0.13)',
+    accentBorder: 'rgba(245, 158, 11, 0.38)'
+  }
+];
+
+let themeIdx = Number(localStorage.getItem('cyber_arcade_theme') || 0) % THEMES.length;
+
+function applyTheme(idx) {
+  const t = THEMES[idx];
+  const root = document.documentElement.style;
+  root.setProperty('--bg', t.bg);
+  root.setProperty('--card', t.card);
+  root.setProperty('--card-hover', t.cardHover);
+  root.setProperty('--border', t.border);
+  root.setProperty('--accent', t.accent);
+  root.setProperty('--accent-glow', t.glow);
+  root.setProperty('--accent-soft', t.soft);
+  root.setProperty('--accent-border', t.accentBorder);
+  document.getElementById('themeToggle').textContent = `THEME: ${t.name}`;
+  localStorage.setItem('cyber_arcade_theme', idx);
+}
+
+function cycleTheme() {
+  themeIdx = (themeIdx + 1) % THEMES.length;
+  applyTheme(themeIdx);
+  playTone('ok');
+}
+
+applyTheme(themeIdx);
+
 function shuffle(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -713,7 +792,6 @@ let state = {
 
 document.getElementById('bestVal').textContent = state.best;
 
-// Zero-dependency Web Audio Arcade Synth
 let audioCtx = null;
 function playTone(type) {
   if (!state.sfxOn) return;
@@ -824,7 +902,7 @@ function startRoundTimer() {
 
   wrap.classList.add('show');
   bar.style.width = '100%';
-  bar.style.backgroundColor = 'var(--emerald)';
+  bar.style.backgroundColor = 'var(--accent)';
 
   const duration = 15000;
   state.timerInterval = setInterval(() => {
@@ -982,8 +1060,8 @@ function handleTimeout() {
   buttons.forEach(b => {
     b.disabled = true;
     if (b.dataset.choice === q.answer) {
-      b.style.borderColor = 'var(--emerald)';
-      b.style.background = 'rgba(16, 185, 129, 0.2)';
+      b.style.borderColor = 'var(--accent)';
+      b.style.background = 'var(--accent-soft)';
     }
   });
 
@@ -1010,8 +1088,8 @@ function handleAnswer(selectedBtn, chosen, correct, explanation) {
   buttons.forEach(b => {
     b.disabled = true;
     if (b.dataset.choice === correct) {
-      b.style.borderColor = 'var(--emerald)';
-      b.style.background = 'rgba(16, 185, 129, 0.2)';
+      b.style.borderColor = 'var(--accent)';
+      b.style.background = 'var(--accent-soft)';
     }
   });
 
@@ -1124,7 +1202,7 @@ function continueDeck() {
 }
 
 function copyShareResult(modeTitle, rank, pct) {
-  const text = `CYBER//ARCADE | ${modeTitle} | Rank ${rank} (${pct}% Accuracy, Score: ${state.score}) — Built for everyone in cybersecurity`;
+  const text = `CYBER//ARCADE | ${modeTitle} | Rank ${rank} (${pct}% Accuracy, Score: ${state.score}) | Built for everyone in cybersecurity`;
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById('copyShareBtn');
     if (btn) btn.textContent = 'COPIED TO CLIPBOARD!';
