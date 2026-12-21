@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CYBER//ARCADE — Interactive Security Micro-Games</title>
+<title>CYBER//ARCADE | Interactive Security Micro-Games</title>
 <style>
   :root {
     --bg: #070b14;
@@ -75,6 +75,7 @@
 
   .hud {
     display: flex;
+    align-items: center;
     gap: 1rem;
     background: var(--card);
     border: 1px solid var(--border);
@@ -87,7 +88,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 75px;
+    min-width: 70px;
   }
 
   .hud-label {
@@ -100,6 +101,25 @@
     font-size: 1.15rem;
     font-weight: bold;
     color: var(--emerald);
+  }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-left: 0.25rem;
+  }
+
+  .btn-reset:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: rgba(239, 68, 68, 0.08);
   }
 
   .grid {
@@ -350,7 +370,7 @@
   <header>
     <div class="brand">
       <h1>CYBER<span>//</span>ARCADE</h1>
-      <p>Fast, browser-based security drills built for students, analysts, and defenders.</p>
+      <p>Fast security drills built for students, analysts, and defenders.</p>
     </div>
     <div class="hud">
       <div class="hud-item">
@@ -365,6 +385,7 @@
         <span class="hud-label">Best</span>
         <span class="hud-val" id="bestVal">0</span>
       </div>
+      <button class="btn-reset" onclick="resetScore()" title="Reset Score, Streak, and Best">RESET</button>
     </div>
   </header>
 
@@ -386,7 +407,7 @@
       <div>
         <span class="tag">INCIDENT RESPONSE // 100 SCENARIOS</span>
         <h2>BREACH//SIM</h2>
-        <p>Make rapid containment and triage calls under pressure—from ransomware outbreaks to compromised cloud keys.</p>
+        <p>Make rapid containment and triage calls under pressure, from ransomware outbreaks to compromised cloud keys.</p>
       </div>
       <div class="card-meta">
         <span>SHUFFLED DECK</span>
@@ -411,7 +432,7 @@
       <div>
         <span class="tag">NETWORK &amp; PROTOCOLS // 100 SCENARIOS</span>
         <h2>PORT//CALL</h2>
-        <p>Rapid-fire port numbers, service banners, and protocol security calls—master TCP/UDP fundamentals and risky services.</p>
+        <p>Rapid-fire port numbers, service banners, and protocol security calls to master TCP/UDP fundamentals and risky services.</p>
       </div>
       <div class="card-meta">
         <span>SHUFFLED DECK</span>
@@ -435,7 +456,7 @@
       <div>
         <span class="tag">IAM &amp; ACCESS GOVERNANCE // 100 SCENARIOS</span>
         <h2>AUTH//CHECK</h2>
-        <p>Make real-world access control, least-privilege, and identity governance calls across everyday workplace scenarios.</p>
+        <p>Make real-world access control, least privilege, and identity governance calls across everyday workplace scenarios.</p>
       </div>
       <div class="card-meta">
         <span>SHUFFLED DECK</span>
@@ -493,6 +514,14 @@ function updateHUD() {
     localStorage.setItem('cyber_arcade_best', state.best);
   }
   document.getElementById('bestVal').textContent = state.best;
+}
+
+function resetScore() {
+  state.score = 0;
+  state.streak = 0;
+  state.best = 0;
+  localStorage.removeItem('cyber_arcade_best');
+  updateHUD();
 }
 
 function goHome() {
@@ -618,13 +647,13 @@ function handleAnswer(selectedBtn, chosen, correct, explanation) {
     state.streak += 1;
     state.score += 100 + (state.streak * 10);
     feedback.className = 'feedback show ok';
-    feedback.innerHTML = `<strong>CORRECT (+${100 + state.streak * 10} pts)</strong> — ${escapeHTML(explanation)}`;
+    feedback.innerHTML = `<strong>CORRECT (+${100 + state.streak * 10} pts)</strong>: ${escapeHTML(explanation)}`;
   } else {
     state.streak = 0;
     selectedBtn.style.borderColor = 'var(--danger)';
     selectedBtn.style.background = 'rgba(239, 68, 68, 0.2)';
     feedback.className = 'feedback show bad';
-    feedback.innerHTML = `<strong>MISSED (Correct: ${escapeHTML(correct)})</strong> — ${escapeHTML(explanation)}`;
+    feedback.innerHTML = `<strong>MISSED (Correct: ${escapeHTML(correct)})</strong>: ${escapeHTML(explanation)}`;
   }
 
   updateHUD();
