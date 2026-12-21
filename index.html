@@ -57,7 +57,7 @@
     gap: 1rem;
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
 
   .brand h1 {
@@ -95,7 +95,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 58px;
+    min-width: 56px;
   }
 
   .hud-label {
@@ -149,7 +149,7 @@
     color: var(--muted);
     font-family: var(--mono);
     font-size: 0.7rem;
-    padding: 0.45rem 0.65rem;
+    padding: 0.45rem 0.62rem;
     border-radius: 7px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -166,10 +166,82 @@
     background: var(--accent-soft);
   }
 
+  .btn-hud.lives-on {
+    border-color: var(--danger);
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.15);
+  }
+
   .btn-hud.reset:hover {
     border-color: var(--danger);
     color: var(--danger);
     background: rgba(239, 68, 68, 0.08);
+  }
+
+  /* Mixed Blitz Featured Banner */
+  .mixed-banner {
+    background: var(--card);
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 1.15rem 1.5rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 24px -12px var(--accent-glow);
+  }
+
+  .mixed-banner:hover {
+    background: var(--card-hover);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px var(--accent-glow);
+  }
+
+  .mixed-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mixed-title {
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .mixed-pill {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+
+  .mixed-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .mixed-cta {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #04130d;
+    background: var(--accent);
+    padding: 0.6rem 1.15rem;
+    border-radius: 8px;
+    white-space: nowrap;
   }
 
   .grid {
@@ -305,6 +377,22 @@
     color: var(--text);
     border-color: var(--text);
   }
+
+  .panel-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--mono);
+  }
+
+  .hearts-display {
+    font-size: 1.15rem;
+    letter-spacing: 3px;
+    color: var(--danger);
+    display: none;
+  }
+
+  .hearts-display.show { display: inline-block; }
 
   .round-info {
     font-family: var(--mono);
@@ -482,11 +570,16 @@
 
   .rank-letter {
     font-family: var(--mono);
-    font-size: 4rem;
+    font-size: 3.6rem;
     font-weight: bold;
     color: var(--accent);
     text-shadow: 0 0 24px var(--accent-glow);
     margin: 0.5rem 0;
+  }
+
+  .rank-letter.gameover {
+    color: var(--danger);
+    text-shadow: 0 0 24px rgba(239, 68, 68, 0.4);
   }
 
   .sprint-stats {
@@ -580,6 +673,7 @@
       <span class="mult-badge" id="multBadge">1X</span>
       <div class="hud-controls">
         <button class="btn-hud active" id="themeToggle" onclick="cycleTheme()" title="Switch Arcade Color Theme">THEME: EMERALD</button>
+        <button class="btn-hud" id="livesToggle" onclick="toggleLivesMode()" title="Toggle 3-Lives Survival Mode">LIVES: OFF</button>
         <button class="btn-hud" id="timerToggle" onclick="toggleTimer()" title="Toggle 30-Second Blitz Countdown">TIMER: OFF</button>
         <button class="btn-hud active" id="sfxToggle" onclick="toggleSFX()" title="Toggle Arcade Sound Effects">SFX: ON</button>
         <button class="btn-hud reset" onclick="resetScore()" title="Reset Score, Streak, and Best">RESET</button>
@@ -587,87 +681,104 @@
     </div>
   </header>
 
-  <main id="homeView" class="grid">
-    <!-- TOP ROW -->
-    <div class="game-card" onclick="startGame('phish')">
-      <div>
-        <span class="tag">EMAIL TRIAGE // 100 SCENARIOS</span>
-        <h2>PHISH//BLITZ</h2>
-        <p>Inspect headers, sender domains, and urgent lures. Spot credential harvesters without blocking real business emails.</p>
+  <div id="homeView">
+    <!-- MIXED ALL-600 BANNER -->
+    <div class="mixed-banner" onclick="startGame('mixed')">
+      <div class="mixed-left">
+        <div class="mixed-title">
+          MIXED//BLITZ
+          <span class="mixed-pill">ALL 600 SCENARIOS SHUFFLED</span>
+        </div>
+        <div class="mixed-desc">Face an unpredictable live SOC feed combining phishing emails, raw logs, URLs, ports, IR, and IAM calls.</div>
       </div>
-      <div class="card-meta">
-        <span>SHUFFLED DECK</span>
-        <span class="play-cta">LAUNCH &rarr;</span>
-      </div>
+      <div class="mixed-cta">PLAY ALL 600 &rarr;</div>
     </div>
 
-    <div class="game-card" onclick="startGame('breach')">
-      <div>
-        <span class="tag">INCIDENT RESPONSE // 100 SCENARIOS</span>
-        <h2>BREACH//SIM</h2>
-        <p>Make rapid containment and triage calls under pressure, from ransomware outbreaks to compromised cloud keys.</p>
+    <main class="grid">
+      <!-- TOP ROW -->
+      <div class="game-card" onclick="startGame('phish')">
+        <div>
+          <span class="tag">EMAIL TRIAGE // 100 SCENARIOS</span>
+          <h2>PHISH//BLITZ</h2>
+          <p>Inspect headers, sender domains, and urgent lures. Spot credential harvesters without blocking real business emails.</p>
+        </div>
+        <div class="card-meta">
+          <span>SHUFFLED DECK</span>
+          <span class="play-cta">LAUNCH &rarr;</span>
+        </div>
       </div>
-      <div class="card-meta">
-        <span>SHUFFLED DECK</span>
-        <span class="play-cta">LAUNCH &rarr;</span>
-      </div>
-    </div>
 
-    <div class="game-card" onclick="startGame('log')">
-      <div>
-        <span class="tag">SIEM &amp; TELEMETRY // 100 SCENARIOS</span>
-        <h2>LOG//HUNT</h2>
-        <p>Read raw auth, web, and firewall logs to separate malicious payloads and brute-force bursts from routine admin noise.</p>
+      <div class="game-card" onclick="startGame('breach')">
+        <div>
+          <span class="tag">INCIDENT RESPONSE // 100 SCENARIOS</span>
+          <h2>BREACH//SIM</h2>
+          <p>Make rapid containment and triage calls under pressure, from ransomware outbreaks to compromised cloud keys.</p>
+        </div>
+        <div class="card-meta">
+          <span>SHUFFLED DECK</span>
+          <span class="play-cta">LAUNCH &rarr;</span>
+        </div>
       </div>
-      <div class="card-meta">
-        <span>SHUFFLED DECK</span>
-        <span class="play-cta">LAUNCH &rarr;</span>
-      </div>
-    </div>
 
-    <!-- BOTTOM ROW -->
-    <div class="game-card" onclick="startGame('port')">
-      <div>
-        <span class="tag">NETWORK &amp; PROTOCOLS // 100 SCENARIOS</span>
-        <h2>PORT//CALL</h2>
-        <p>Rapid-fire port numbers, service banners, and protocol security calls to master TCP/UDP fundamentals and risky services.</p>
+      <div class="game-card" onclick="startGame('log')">
+        <div>
+          <span class="tag">SIEM &amp; TELEMETRY // 100 SCENARIOS</span>
+          <h2>LOG//HUNT</h2>
+          <p>Read raw auth, web, and firewall logs to separate malicious payloads and brute-force bursts from routine admin noise.</p>
+        </div>
+        <div class="card-meta">
+          <span>SHUFFLED DECK</span>
+          <span class="play-cta">LAUNCH &rarr;</span>
+        </div>
       </div>
-      <div class="card-meta">
-        <span>SHUFFLED DECK</span>
-        <span class="play-cta">LAUNCH &rarr;</span>
-      </div>
-    </div>
 
-    <div class="game-card" onclick="startGame('url')">
-      <div>
-        <span class="tag">LINK &amp; DOMAIN INTEL // 100 SCENARIOS</span>
-        <h2>URL//TRAP</h2>
-        <p>Inspect browser address bars for subdomain tricks, lookalike domains, open redirects, and raw IP traps before clicking.</p>
+      <!-- BOTTOM ROW -->
+      <div class="game-card" onclick="startGame('port')">
+        <div>
+          <span class="tag">NETWORK &amp; PROTOCOLS // 100 SCENARIOS</span>
+          <h2>PORT//CALL</h2>
+          <p>Rapid-fire port numbers, service banners, and protocol security calls to master TCP/UDP fundamentals and risky services.</p>
+        </div>
+        <div class="card-meta">
+          <span>SHUFFLED DECK</span>
+          <span class="play-cta">LAUNCH &rarr;</span>
+        </div>
       </div>
-      <div class="card-meta">
-        <span>SHUFFLED DECK</span>
-        <span class="play-cta">LAUNCH &rarr;</span>
-      </div>
-    </div>
 
-    <div class="game-card" onclick="startGame('auth')">
-      <div>
-        <span class="tag">IAM &amp; ACCESS GOVERNANCE // 100 SCENARIOS</span>
-        <h2>AUTH//CHECK</h2>
-        <p>Make real-world access control, least privilege, and identity governance calls across everyday workplace scenarios.</p>
+      <div class="game-card" onclick="startGame('url')">
+        <div>
+          <span class="tag">LINK &amp; DOMAIN INTEL // 100 SCENARIOS</span>
+          <h2>URL//TRAP</h2>
+          <p>Inspect browser address bars for subdomain tricks, lookalike domains, open redirects, and raw IP traps before clicking.</p>
+        </div>
+        <div class="card-meta">
+          <span>SHUFFLED DECK</span>
+          <span class="play-cta">LAUNCH &rarr;</span>
+        </div>
       </div>
-      <div class="card-meta">
-        <span>SHUFFLED DECK</span>
-        <span class="play-cta">LAUNCH &rarr;</span>
+
+      <div class="game-card" onclick="startGame('auth')">
+        <div>
+          <span class="tag">IAM &amp; ACCESS GOVERNANCE // 100 SCENARIOS</span>
+          <h2>AUTH//CHECK</h2>
+          <p>Make real-world access control, least privilege, and identity governance calls across everyday workplace scenarios.</p>
+        </div>
+        <div class="card-meta">
+          <span>SHUFFLED DECK</span>
+          <span class="play-cta">LAUNCH &rarr;</span>
+        </div>
       </div>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <section id="gameView" class="panel">
     <div class="panel-top">
       <button class="btn-back" onclick="goHome()">&larr; ARCADE LOBBY</button>
       <div class="round-info" id="gameTitle">MODE</div>
-      <div class="round-info" id="progressText">1 / 100</div>
+      <div class="panel-status">
+        <span class="hearts-display" id="heartsDisplay">♥♥♥</span>
+        <div class="round-info" id="progressText">1 / 100</div>
+      </div>
     </div>
 
     <div class="timer-wrap" id="timerWrap">
@@ -782,6 +893,8 @@ let state = {
   best: Number(localStorage.getItem('cyber_arcade_best') || 0),
   timerOn: false,
   sfxOn: true,
+  livesOn: false,
+  lives: 3,
   timerInterval: null,
   questionStart: 0,
   answered: false,
@@ -855,6 +968,28 @@ function updateHUD() {
   badge.className = 'mult-badge';
   if (mult === 2) badge.classList.add('hot');
   if (mult === 3) badge.classList.add('overdrive');
+  renderHearts();
+}
+
+function renderHearts() {
+  const el = document.getElementById('heartsDisplay');
+  if (!state.livesOn) {
+    el.classList.remove('show');
+    return;
+  }
+  el.classList.add('show');
+  const full = '♥'.repeat(Math.max(0, state.lives));
+  const empty = '♡'.repeat(Math.max(0, 3 - state.lives));
+  el.textContent = full + empty;
+}
+
+function toggleLivesMode() {
+  state.livesOn = !state.livesOn;
+  state.lives = 3;
+  const btn = document.getElementById('livesToggle');
+  btn.textContent = state.livesOn ? 'LIVES: 3♥' : 'LIVES: OFF';
+  btn.classList.toggle('lives-on', state.livesOn);
+  renderHearts();
 }
 
 function toggleTimer() {
@@ -878,6 +1013,7 @@ function resetScore() {
   state.score = 0;
   state.streak = 0;
   state.best = 0;
+  state.lives = 3;
   localStorage.removeItem('cyber_arcade_best');
   updateHUD();
 }
@@ -931,22 +1067,47 @@ function spawnFloatPoints(text) {
 function goHome() {
   clearRoundTimer();
   document.getElementById('gameView').classList.remove('active');
-  document.getElementById('homeView').style.display = 'grid';
+  document.getElementById('homeView').style.display = 'block';
+}
+
+function buildMixedDeck() {
+  const modes = ['phish', 'breach', 'log', 'port', 'url', 'auth'];
+  let combined = [];
+  modes.forEach(m => {
+    if (DATA[m]) {
+      DATA[m].forEach(item => {
+        combined.push({ ...item, _submode: m });
+      });
+    }
+  });
+  return shuffle(combined);
 }
 
 function startGame(mode) {
-  if (typeof DATA === 'undefined' || !DATA[mode]) {
-    alert('This game deck is still being loaded into questions.js!');
+  if (typeof DATA === 'undefined') {
+    alert('questions.js is missing or failed to load!');
     return;
   }
+
+  if (mode === 'mixed') {
+    state.deck = buildMixedDeck();
+  } else {
+    if (!DATA[mode]) {
+      alert('This game deck is still being loaded into questions.js!');
+      return;
+    }
+    state.deck = shuffle(DATA[mode].map(item => ({ ...item, _submode: mode })));
+  }
+
   state.mode = mode;
-  state.deck = shuffle(DATA[mode]);
   state.idx = 0;
+  state.lives = 3;
   state.sprintCorrect = 0;
   state.sprintTotal = 0;
   state.sprintBestStreak = 0;
 
   const titles = {
+    mixed: "MIXED//BLITZ",
     phish: "PHISH//BLITZ",
     breach: "BREACH//SIM",
     log: "LOG//HUNT",
@@ -960,6 +1121,7 @@ function startGame(mode) {
   document.getElementById('gameView').classList.add('active');
   document.getElementById('playArea').style.display = 'block';
   document.getElementById('sprintSummary').style.display = 'none';
+  renderHearts();
   renderQuestion();
 }
 
@@ -969,6 +1131,7 @@ function renderQuestion() {
   panel.classList.remove('flash-ok', 'shake-bad');
 
   const q = state.deck[state.idx];
+  const activeType = q._submode || state.mode;
   const total = state.deck.length;
   document.getElementById('progressText').textContent = `${state.idx + 1} / ${total}`;
 
@@ -984,7 +1147,7 @@ function renderQuestion() {
 
   let options = [];
 
-  if (state.mode === 'phish') {
+  if (activeType === 'phish') {
     artifact.innerHTML = `
       <div class="artifact-box">
         <div class="artifact-header">
@@ -995,7 +1158,7 @@ function renderQuestion() {
       </div>
     `;
     options = shuffle(["Phishing", "Legitimate"]);
-  } else if (state.mode === 'breach') {
+  } else if (activeType === 'breach') {
     artifact.innerHTML = `
       <div class="artifact-box">
         <div class="artifact-header"><div>INCIDENT ALERT // TRIAGE DECISION</div></div>
@@ -1003,7 +1166,7 @@ function renderQuestion() {
       </div>
     `;
     options = shuffle(q.options);
-  } else if (state.mode === 'log') {
+  } else if (activeType === 'log') {
     artifact.innerHTML = `
       <div class="artifact-box">
         <div class="artifact-header"><div>SOURCE: <span>${escapeHTML(q.source)}</span></div></div>
@@ -1011,7 +1174,7 @@ function renderQuestion() {
       </div>
     `;
     options = shuffle(q.options);
-  } else if (state.mode === 'port') {
+  } else if (activeType === 'port') {
     artifact.innerHTML = `
       <div class="artifact-box">
         <div class="artifact-header"><div>NETWORK &amp; PROTOCOL PROBE</div></div>
@@ -1019,7 +1182,7 @@ function renderQuestion() {
       </div>
     `;
     options = shuffle(q.options);
-  } else if (state.mode === 'url') {
+  } else if (activeType === 'url') {
     artifact.innerHTML = `
       <div class="artifact-box">
         <div class="artifact-header"><div>CONTEXT: <span>${escapeHTML(q.context)}</span></div></div>
@@ -1027,7 +1190,7 @@ function renderQuestion() {
       </div>
     `;
     options = shuffle(["Safe", "Trap"]);
-  } else if (state.mode === 'auth') {
+  } else if (activeType === 'auth') {
     artifact.innerHTML = `
       <div class="artifact-box">
         <div class="artifact-header"><div>ACCESS &amp; IAM GOVERNANCE REQUEST</div></div>
@@ -1054,6 +1217,7 @@ function handleTimeout() {
   state.answered = true;
   state.streak = 0;
   state.sprintTotal += 1;
+  if (state.livesOn) state.lives = Math.max(0, state.lives - 1);
 
   const q = state.deck[state.idx];
   const buttons = document.querySelectorAll('.btn-choice');
@@ -1115,6 +1279,7 @@ function handleAnswer(selectedBtn, chosen, correct, explanation) {
     feedback.innerHTML = `<strong>CORRECT (+${pts} pts${bonusText})</strong>: ${escapeHTML(explanation)}`;
   } else {
     state.streak = 0;
+    if (state.livesOn) state.lives = Math.max(0, state.lives - 1);
     selectedBtn.style.borderColor = 'var(--danger)';
     selectedBtn.style.background = 'rgba(239, 68, 68, 0.2)';
     panel.classList.add('shake-bad');
@@ -1130,14 +1295,24 @@ function handleAnswer(selectedBtn, chosen, correct, explanation) {
 
 function showNextButton() {
   const nextBtn = document.getElementById('nextBtn');
+  if (state.livesOn && state.lives === 0) {
+    nextBtn.textContent = "VIEW GAME OVER SUMMARY [ENTER] →";
+    nextBtn.className = 'btn-next show';
+    return;
+  }
   const isSprintCheckpoint = state.sprintTotal > 0 && state.sprintTotal % 10 === 0;
   nextBtn.textContent = isSprintCheckpoint ? "VIEW 10-ROUND REPORT [ENTER] →" : "NEXT SCENARIO [ENTER] →";
   nextBtn.className = 'btn-next show';
 }
 
 function nextQuestion() {
+  if (state.livesOn && state.lives === 0 && document.getElementById('sprintSummary').style.display === 'none') {
+    showEndSummary(true);
+    return;
+  }
+
   if (state.sprintTotal > 0 && state.sprintTotal % 10 === 0 && document.getElementById('sprintSummary').style.display === 'none') {
-    showSprintSummary();
+    showEndSummary(false);
     return;
   }
 
@@ -1146,18 +1321,18 @@ function nextQuestion() {
 
   state.idx += 1;
   if (state.idx >= state.deck.length) {
-    state.deck = shuffle(DATA[state.mode]);
+    state.deck = state.mode === 'mixed' ? buildMixedDeck() : shuffle(DATA[state.mode].map(item => ({ ...item, _submode: state.mode })));
     state.idx = 0;
   }
   renderQuestion();
 }
 
-function showSprintSummary() {
+function showEndSummary(isGameOver) {
   clearRoundTimer();
   document.getElementById('timerWrap').classList.remove('show');
   document.getElementById('playArea').style.display = 'none';
 
-  const pct = Math.round((state.sprintCorrect / state.sprintTotal) * 100);
+  const pct = state.sprintTotal > 0 ? Math.round((state.sprintCorrect / state.sprintTotal) * 100) : 0;
   let rank = 'C';
   if (pct >= 90) rank = 'S';
   else if (pct >= 80) rank = 'A';
@@ -1166,9 +1341,19 @@ function showSprintSummary() {
   const modeTitle = document.getElementById('gameTitle').textContent;
   const summary = document.getElementById('sprintSummary');
   summary.style.display = 'block';
+
+  const bannerText = isGameOver
+    ? `SURVIVAL RUN OVER // ${escapeHTML(modeTitle)}`
+    : `10-ROUND SPRINT COMPLETE // ${escapeHTML(modeTitle)}`;
+  const headlineText = isGameOver ? 'OUT OF LIVES' : `RANK ${rank}`;
+  const headlineClass = isGameOver ? 'rank-letter gameover' : 'rank-letter';
+  const actionBtn = isGameOver
+    ? `<button class="btn-next show" style="margin-top:0;" onclick="startGame('${state.mode}')">PLAY AGAIN [ENTER] &rarr;</button>`
+    : `<button class="btn-next show" style="margin-top:0;" onclick="continueDeck()">KEEP PLAYING [ENTER] &rarr;</button>`;
+
   summary.innerHTML = `
-    <div class="tag">10-ROUND SPRINT COMPLETE // ${escapeHTML(modeTitle)}</div>
-    <div class="rank-letter">RANK ${rank}</div>
+    <div class="tag">${bannerText}</div>
+    <div class="${headlineClass}">${headlineText}</div>
     <div class="sprint-stats">
       <div class="sprint-stat-box">
         <div class="hud-label">Accuracy</div>
@@ -1184,8 +1369,8 @@ function showSprintSummary() {
       </div>
     </div>
     <div class="sprint-actions">
-      <button class="btn-secondary" id="copyShareBtn" onclick="copyShareResult('${modeTitle}', '${rank}', ${pct})">COPY SCORE TO SHARE</button>
-      <button class="btn-next show" style="margin-top:0;" onclick="continueDeck()">KEEP PLAYING [ENTER] &rarr;</button>
+      <button class="btn-secondary" id="copyShareBtn" onclick="copyShareResult('${modeTitle}', '${isGameOver ? 'SURVIVAL' : 'Rank ' + rank}', ${pct})">COPY SCORE TO SHARE</button>
+      ${actionBtn}
     </div>
   `;
 }
@@ -1195,14 +1380,14 @@ function continueDeck() {
   document.getElementById('playArea').style.display = 'block';
   state.idx += 1;
   if (state.idx >= state.deck.length) {
-    state.deck = shuffle(DATA[state.mode]);
+    state.deck = state.mode === 'mixed' ? buildMixedDeck() : shuffle(DATA[state.mode].map(item => ({ ...item, _submode: state.mode })));
     state.idx = 0;
   }
   renderQuestion();
 }
 
-function copyShareResult(modeTitle, rank, pct) {
-  const text = `CYBER//ARCADE | ${modeTitle} | Rank ${rank} (${pct}% Accuracy, Score: ${state.score}) | Built for everyone in cybersecurity`;
+function copyShareResult(modeTitle, badge, pct) {
+  const text = `CYBER//ARCADE | ${modeTitle} | ${badge} (${pct}% Accuracy, Score: ${state.score}) | Built for everyone in cybersecurity`;
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById('copyShareBtn');
     if (btn) btn.textContent = 'COPIED TO CLIPBOARD!';
@@ -1225,7 +1410,11 @@ document.addEventListener('keydown', (e) => {
     const nextBtn = document.getElementById('nextBtn');
     if (summaryVisible) {
       e.preventDefault();
-      continueDeck();
+      if (state.livesOn && state.lives === 0) {
+        startGame(state.mode);
+      } else {
+        continueDeck();
+      }
     } else if (nextBtn.classList.contains('show')) {
       e.preventDefault();
       nextQuestion();
