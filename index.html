@@ -580,7 +580,7 @@
       <span class="mult-badge" id="multBadge">1X</span>
       <div class="hud-controls">
         <button class="btn-hud active" id="themeToggle" onclick="cycleTheme()" title="Switch Arcade Color Theme">THEME: EMERALD</button>
-        <button class="btn-hud" id="timerToggle" onclick="toggleTimer()" title="Toggle 15-Second Blitz Countdown">TIMER: OFF</button>
+        <button class="btn-hud" id="timerToggle" onclick="toggleTimer()" title="Toggle 30-Second Blitz Countdown">TIMER: OFF</button>
         <button class="btn-hud active" id="sfxToggle" onclick="toggleSFX()" title="Toggle Arcade Sound Effects">SFX: ON</button>
         <button class="btn-hud reset" onclick="resetScore()" title="Reset Score, Streak, and Best">RESET</button>
       </div>
@@ -860,7 +860,7 @@ function updateHUD() {
 function toggleTimer() {
   state.timerOn = !state.timerOn;
   const btn = document.getElementById('timerToggle');
-  btn.textContent = state.timerOn ? 'TIMER: 15S' : 'TIMER: OFF';
+  btn.textContent = state.timerOn ? 'TIMER: 30S' : 'TIMER: OFF';
   btn.classList.toggle('active', state.timerOn);
   if (document.getElementById('gameView').classList.contains('active') && !state.answered) {
     startRoundTimer();
@@ -904,7 +904,7 @@ function startRoundTimer() {
   bar.style.width = '100%';
   bar.style.backgroundColor = 'var(--accent)';
 
-  const duration = 15000;
+  const duration = 30000;
   state.timerInterval = setInterval(() => {
     const elapsed = Date.now() - state.questionStart;
     const pct = Math.max(0, 100 - (elapsed / duration) * 100);
@@ -1102,7 +1102,7 @@ function handleAnswer(selectedBtn, chosen, correct, explanation) {
     if (state.streak > state.sprintBestStreak) state.sprintBestStreak = state.streak;
 
     const mult = getMultiplier();
-    const speedBonus = (state.timerOn && elapsedSec <= 5) ? 50 : 0;
+    const speedBonus = (state.timerOn && elapsedSec <= 8) ? 50 : 0;
     const pts = (100 * mult) + speedBonus;
     state.score += pts;
 
