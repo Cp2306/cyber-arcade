@@ -11,10 +11,11 @@
     --card-hover: #131e31;
     --border: #1e2d45;
     --emerald: #10b981;
-    --emerald-glow: rgba(16, 185, 129, 0.25);
+    --emerald-glow: rgba(16, 185, 129, 0.28);
     --amber: #f59e0b;
     --danger: #ef4444;
     --info: #38bdf8;
+    --purple: #a855f7;
     --text: #f1f5f9;
     --muted: #94a3b8;
     --mono: 'Courier New', Courier, monospace;
@@ -42,6 +43,7 @@
   .container {
     width: 100%;
     max-width: 1040px;
+    position: relative;
   }
 
   header {
@@ -76,10 +78,11 @@
   .hud {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.85rem;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 0.65rem 1.1rem;
+    padding: 0.65rem 1rem;
     border-radius: 10px;
     font-family: var(--mono);
   }
@@ -88,35 +91,76 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 70px;
+    min-width: 62px;
   }
 
   .hud-label {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     color: var(--muted);
     text-transform: uppercase;
   }
 
   .hud-val {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: bold;
     color: var(--emerald);
   }
 
-  .btn-reset {
-    background: transparent;
+  .mult-badge {
+    font-size: 0.72rem;
+    font-weight: bold;
+    padding: 0.2rem 0.45rem;
+    border-radius: 5px;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+
+  .mult-badge.hot {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--amber);
+    border-color: var(--amber);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+  }
+
+  .mult-badge.overdrive {
+    background: rgba(168, 85, 247, 0.22);
+    color: #e9d5ff;
+    border-color: var(--purple);
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.4);
+  }
+
+  .hud-controls {
+    display: flex;
+    gap: 0.45rem;
+    border-left: 1px solid var(--border);
+    padding-left: 0.75rem;
+  }
+
+  .btn-hud {
+    background: #111b2e;
     border: 1px solid var(--border);
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 0.72rem;
-    padding: 0.45rem 0.7rem;
+    font-size: 0.7rem;
+    padding: 0.45rem 0.65rem;
     border-radius: 7px;
     cursor: pointer;
     transition: all 0.15s ease;
-    margin-left: 0.25rem;
   }
 
-  .btn-reset:hover {
+  .btn-hud:hover {
+    border-color: var(--info);
+    color: var(--text);
+  }
+
+  .btn-hud.active {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(245, 158, 11, 0.12);
+  }
+
+  .btn-hud.reset:hover {
     border-color: var(--danger);
     color: var(--danger);
     background: rgba(239, 68, 68, 0.08);
@@ -198,21 +242,41 @@
     border-radius: 14px;
     padding: 2rem;
     animation: fadeIn 0.2s ease;
+    position: relative;
   }
 
   .panel.active { display: block; }
+
+  .panel.flash-ok {
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
+    border-color: var(--emerald);
+  }
+
+  .panel.shake-bad {
+    animation: shake 0.32s ease;
+    border-color: var(--danger);
+    box-shadow: 0 0 28px rgba(239, 68, 68, 0.3);
+  }
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
   .panel-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -240,6 +304,27 @@
     font-size: 0.95rem;
   }
 
+  /* Blitz Timer Bar */
+  .timer-wrap {
+    width: 100%;
+    height: 7px;
+    background: #060a11;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  .timer-wrap.show { display: block; }
+
+  .timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--emerald);
+    transition: width 0.1s linear, background-color 0.2s ease;
+  }
+
   .artifact-box {
     background: #060a11;
     border: 1px solid var(--border);
@@ -248,7 +333,7 @@
     font-family: var(--mono);
     font-size: 0.92rem;
     line-height: 1.6;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
     overflow-x: auto;
   }
 
@@ -257,6 +342,10 @@
     border-bottom: 1px dashed var(--border);
     padding-bottom: 0.75rem;
     margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .artifact-header div span {
@@ -280,7 +369,7 @@
 
   .options-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 0.85rem;
   }
 
@@ -295,16 +384,32 @@
     cursor: pointer;
     text-align: left;
     transition: all 0.15s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
   }
 
   .btn-choice:hover:not(:disabled) {
     border-color: var(--emerald);
     background: #16243d;
+    transform: translateY(-2px);
   }
 
   .btn-choice:disabled {
     cursor: default;
-    opacity: 0.85;
+    opacity: 0.88;
+  }
+
+  .key-cap {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    background: #070b14;
+    border: 1px solid var(--border);
+    color: var(--emerald);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
   }
 
   .feedback {
@@ -333,7 +438,7 @@
     background: var(--emerald);
     color: #04130d;
     border: none;
-    padding: 0.7rem 1.4rem;
+    padding: 0.72rem 1.4rem;
     border-radius: 8px;
     font-weight: bold;
     font-family: var(--mono);
@@ -342,6 +447,81 @@
   }
 
   .btn-next.show { display: inline-block; }
+
+  /* Floating Points Popup */
+  .float-pts {
+    position: fixed;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: var(--emerald);
+    text-shadow: 0 0 14px var(--emerald-glow);
+    pointer-events: none;
+    animation: floatUp 0.9s ease forwards;
+    z-index: 99;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
+    100% { opacity: 0; transform: translate(-50%, -36px) scale(1.1); }
+  }
+
+  /* 10-Round Sprint Summary Card */
+  .sprint-card {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .rank-letter {
+    font-family: var(--mono);
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--emerald);
+    text-shadow: 0 0 24px var(--emerald-glow);
+    margin: 0.5rem 0;
+  }
+
+  .sprint-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1.25rem 0 1.75rem;
+    font-family: var(--mono);
+  }
+
+  .sprint-stat-box {
+    background: #060a11;
+    border: 1px solid var(--border);
+    padding: 0.85rem 1.25rem;
+    border-radius: 10px;
+    min-width: 125px;
+  }
+
+  .sprint-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: #111b2e;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.72rem 1.3rem;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--emerald);
+  }
 
   footer {
     margin-top: 3rem;
@@ -391,7 +571,12 @@
         <span class="hud-label">Best</span>
         <span class="hud-val" id="bestVal">0</span>
       </div>
-      <button class="btn-reset" onclick="resetScore()" title="Reset Score, Streak, and Best">RESET</button>
+      <span class="mult-badge" id="multBadge">1X</span>
+      <div class="hud-controls">
+        <button class="btn-hud" id="timerToggle" onclick="toggleTimer()" title="Toggle 15-Second Blitz Countdown">TIMER: OFF</button>
+        <button class="btn-hud active" id="sfxToggle" onclick="toggleSFX()" title="Toggle Arcade Sound Effects">SFX: ON</button>
+        <button class="btn-hud reset" onclick="resetScore()" title="Reset Score, Streak, and Best">RESET</button>
+      </div>
     </div>
   </header>
 
@@ -478,16 +663,24 @@
       <div class="round-info" id="progressText">1 / 100</div>
     </div>
 
-    <div id="artifactArea"></div>
-    <div id="choicesArea" class="options-grid"></div>
-    <div id="feedbackBox" class="feedback"></div>
-    <button id="nextBtn" class="btn-next" onclick="nextQuestion()">NEXT SCENARIO &rarr;</button>
+    <div class="timer-wrap" id="timerWrap">
+      <div class="timer-bar" id="timerBar"></div>
+    </div>
+
+    <div id="playArea">
+      <div id="artifactArea"></div>
+      <div id="choicesArea" class="options-grid"></div>
+      <div id="feedbackBox" class="feedback"></div>
+      <button id="nextBtn" class="btn-next" onclick="nextQuestion()">NEXT SCENARIO [ENTER] &rarr;</button>
+    </div>
+
+    <div id="sprintSummary" class="sprint-card" style="display:none;"></div>
   </section>
 </div>
 
 <footer>
   <span><strong>CYBER//ARCADE</strong> &bull; Built for everyone in cybersecurity</span>
-  <span>6 Mini-Games &bull; 600 Unique Scenarios &bull; Enter Shortcut</span>
+  <span>6 Mini-Games &bull; 600 Unique Scenarios &bull; Keys 1-4 &amp; Enter</span>
 </footer>
 
 <script src="questions.js"></script>
@@ -507,10 +700,67 @@ let state = {
   idx: 0,
   score: 0,
   streak: 0,
-  best: Number(localStorage.getItem('cyber_arcade_best') || 0)
+  best: Number(localStorage.getItem('cyber_arcade_best') || 0),
+  timerOn: false,
+  sfxOn: true,
+  timerInterval: null,
+  questionStart: 0,
+  answered: false,
+  sprintCorrect: 0,
+  sprintTotal: 0,
+  sprintBestStreak: 0
 };
 
 document.getElementById('bestVal').textContent = state.best;
+
+// Zero-dependency Web Audio Arcade Synth
+let audioCtx = null;
+function playTone(type) {
+  if (!state.sfxOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'ok') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.07);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.22);
+    } else if (type === 'levelup') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.06);
+      osc.frequency.setValueAtTime(783.99, now + 0.12);
+      osc.frequency.setValueAtTime(1046.5, now + 0.18);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now);
+      osc.stop(now + 0.34);
+    } else if (type === 'bad') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.linearRampToValueAtTime(115, now + 0.24);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    }
+  } catch (e) {}
+}
+
+function getMultiplier() {
+  if (state.streak >= 5) return 3;
+  if (state.streak >= 3) return 2;
+  return 1;
+}
 
 function updateHUD() {
   document.getElementById('scoreVal').textContent = state.score;
@@ -520,6 +770,30 @@ function updateHUD() {
     localStorage.setItem('cyber_arcade_best', state.best);
   }
   document.getElementById('bestVal').textContent = state.best;
+
+  const mult = getMultiplier();
+  const badge = document.getElementById('multBadge');
+  badge.textContent = `${mult}X`;
+  badge.className = 'mult-badge';
+  if (mult === 2) badge.classList.add('hot');
+  if (mult === 3) badge.classList.add('overdrive');
+}
+
+function toggleTimer() {
+  state.timerOn = !state.timerOn;
+  const btn = document.getElementById('timerToggle');
+  btn.textContent = state.timerOn ? 'TIMER: 15S' : 'TIMER: OFF';
+  btn.classList.toggle('active', state.timerOn);
+  if (document.getElementById('gameView').classList.contains('active') && !state.answered) {
+    startRoundTimer();
+  }
+}
+
+function toggleSFX() {
+  state.sfxOn = !state.sfxOn;
+  const btn = document.getElementById('sfxToggle');
+  btn.textContent = state.sfxOn ? 'SFX: ON' : 'SFX: OFF';
+  btn.classList.toggle('active', state.sfxOn);
 }
 
 function resetScore() {
@@ -530,7 +804,54 @@ function resetScore() {
   updateHUD();
 }
 
+function clearRoundTimer() {
+  if (state.timerInterval) {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+function startRoundTimer() {
+  clearRoundTimer();
+  const wrap = document.getElementById('timerWrap');
+  const bar = document.getElementById('timerBar');
+  state.questionStart = Date.now();
+
+  if (!state.timerOn) {
+    wrap.classList.remove('show');
+    return;
+  }
+
+  wrap.classList.add('show');
+  bar.style.width = '100%';
+  bar.style.backgroundColor = 'var(--emerald)';
+
+  const duration = 15000;
+  state.timerInterval = setInterval(() => {
+    const elapsed = Date.now() - state.questionStart;
+    const pct = Math.max(0, 100 - (elapsed / duration) * 100);
+    bar.style.width = pct + '%';
+
+    if (pct < 25) bar.style.backgroundColor = 'var(--danger)';
+    else if (pct < 55) bar.style.backgroundColor = 'var(--amber)';
+
+    if (elapsed >= duration) {
+      clearRoundTimer();
+      handleTimeout();
+    }
+  }, 80);
+}
+
+function spawnFloatPoints(text) {
+  const el = document.createElement('div');
+  el.className = 'float-pts';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 950);
+}
+
 function goHome() {
+  clearRoundTimer();
   document.getElementById('gameView').classList.remove('active');
   document.getElementById('homeView').style.display = 'grid';
 }
@@ -543,6 +864,9 @@ function startGame(mode) {
   state.mode = mode;
   state.deck = shuffle(DATA[mode]);
   state.idx = 0;
+  state.sprintCorrect = 0;
+  state.sprintTotal = 0;
+  state.sprintBestStreak = 0;
 
   const titles = {
     phish: "PHISH//BLITZ",
@@ -556,10 +880,16 @@ function startGame(mode) {
   document.getElementById('gameTitle').textContent = titles[mode];
   document.getElementById('homeView').style.display = 'none';
   document.getElementById('gameView').classList.add('active');
+  document.getElementById('playArea').style.display = 'block';
+  document.getElementById('sprintSummary').style.display = 'none';
   renderQuestion();
 }
 
 function renderQuestion() {
+  state.answered = false;
+  const panel = document.getElementById('gameView');
+  panel.classList.remove('flash-ok', 'shake-bad');
+
   const q = state.deck[state.idx];
   const total = state.deck.length;
   document.getElementById('progressText').textContent = `${state.idx + 1} / ${total}`;
@@ -629,46 +959,113 @@ function renderQuestion() {
     options = shuffle(q.options);
   }
 
-  options.forEach(opt => {
+  options.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.className = 'btn-choice';
-    btn.textContent = opt;
+    btn.dataset.choice = opt;
+    btn.innerHTML = `<span class="key-cap">${i + 1}</span><span>${escapeHTML(opt)}</span>`;
     btn.onclick = () => handleAnswer(btn, opt, q.answer, q.why);
     choicesArea.appendChild(btn);
   });
+
+  startRoundTimer();
 }
 
-function handleAnswer(selectedBtn, chosen, correct, explanation) {
+function handleTimeout() {
+  if (state.answered) return;
+  state.answered = true;
+  state.streak = 0;
+  state.sprintTotal += 1;
+
+  const q = state.deck[state.idx];
   const buttons = document.querySelectorAll('.btn-choice');
   buttons.forEach(b => {
     b.disabled = true;
-    if (b.textContent === correct) {
+    if (b.dataset.choice === q.answer) {
       b.style.borderColor = 'var(--emerald)';
       b.style.background = 'rgba(16, 185, 129, 0.2)';
     }
   });
 
+  const panel = document.getElementById('gameView');
+  panel.classList.add('shake-bad');
+  playTone('bad');
+
   const feedback = document.getElementById('feedbackBox');
+  feedback.className = 'feedback show bad';
+  feedback.innerHTML = `<strong>TIME EXPIRED (Correct: ${escapeHTML(q.answer)})</strong>: ${escapeHTML(q.why)}`;
+
+  updateHUD();
+  showNextButton();
+}
+
+function handleAnswer(selectedBtn, chosen, correct, explanation) {
+  if (state.answered) return;
+  state.answered = true;
+  clearRoundTimer();
+  state.sprintTotal += 1;
+
+  const elapsedSec = (Date.now() - state.questionStart) / 1000;
+  const buttons = document.querySelectorAll('.btn-choice');
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.choice === correct) {
+      b.style.borderColor = 'var(--emerald)';
+      b.style.background = 'rgba(16, 185, 129, 0.2)';
+    }
+  });
+
+  const panel = document.getElementById('gameView');
+  const feedback = document.getElementById('feedbackBox');
+
   if (chosen === correct) {
     state.streak += 1;
-    state.score += 100 + (state.streak * 10);
+    state.sprintCorrect += 1;
+    if (state.streak > state.sprintBestStreak) state.sprintBestStreak = state.streak;
+
+    const mult = getMultiplier();
+    const speedBonus = (state.timerOn && elapsedSec <= 5) ? 50 : 0;
+    const pts = (100 * mult) + speedBonus;
+    state.score += pts;
+
+    panel.classList.add('flash-ok');
+    playTone(state.streak === 3 || state.streak === 5 ? 'levelup' : 'ok');
+    spawnFloatPoints(speedBonus ? `+${pts} SPEED BONUS!` : `+${pts} PTS`);
+
     feedback.className = 'feedback show ok';
-    feedback.innerHTML = `<strong>CORRECT (+${100 + state.streak * 10} pts)</strong>: ${escapeHTML(explanation)}`;
+    const bonusText = speedBonus ? ` (+${speedBonus} Speed Bonus)` : '';
+    feedback.innerHTML = `<strong>CORRECT (+${pts} pts${bonusText})</strong>: ${escapeHTML(explanation)}`;
   } else {
     state.streak = 0;
     selectedBtn.style.borderColor = 'var(--danger)';
     selectedBtn.style.background = 'rgba(239, 68, 68, 0.2)';
+    panel.classList.add('shake-bad');
+    playTone('bad');
+
     feedback.className = 'feedback show bad';
     feedback.innerHTML = `<strong>MISSED (Correct: ${escapeHTML(correct)})</strong>: ${escapeHTML(explanation)}`;
   }
 
   updateHUD();
+  showNextButton();
+}
+
+function showNextButton() {
   const nextBtn = document.getElementById('nextBtn');
-  nextBtn.textContent = state.idx + 1 < state.deck.length ? "NEXT SCENARIO →" : "FINISH & RESHUFFLE ↻";
+  const isSprintCheckpoint = state.sprintTotal > 0 && state.sprintTotal % 10 === 0;
+  nextBtn.textContent = isSprintCheckpoint ? "VIEW 10-ROUND REPORT [ENTER] →" : "NEXT SCENARIO [ENTER] →";
   nextBtn.className = 'btn-next show';
 }
 
 function nextQuestion() {
+  if (state.sprintTotal > 0 && state.sprintTotal % 10 === 0 && document.getElementById('sprintSummary').style.display === 'none') {
+    showSprintSummary();
+    return;
+  }
+
+  document.getElementById('sprintSummary').style.display = 'none';
+  document.getElementById('playArea').style.display = 'block';
+
   state.idx += 1;
   if (state.idx >= state.deck.length) {
     state.deck = shuffle(DATA[state.mode]);
@@ -677,11 +1074,81 @@ function nextQuestion() {
   renderQuestion();
 }
 
+function showSprintSummary() {
+  clearRoundTimer();
+  document.getElementById('timerWrap').classList.remove('show');
+  document.getElementById('playArea').style.display = 'none';
+
+  const pct = Math.round((state.sprintCorrect / state.sprintTotal) * 100);
+  let rank = 'C';
+  if (pct >= 90) rank = 'S';
+  else if (pct >= 80) rank = 'A';
+  else if (pct >= 70) rank = 'B';
+
+  const modeTitle = document.getElementById('gameTitle').textContent;
+  const summary = document.getElementById('sprintSummary');
+  summary.style.display = 'block';
+  summary.innerHTML = `
+    <div class="tag">10-ROUND SPRINT COMPLETE // ${escapeHTML(modeTitle)}</div>
+    <div class="rank-letter">RANK ${rank}</div>
+    <div class="sprint-stats">
+      <div class="sprint-stat-box">
+        <div class="hud-label">Accuracy</div>
+        <div class="hud-val">${pct}% (${state.sprintCorrect}/${state.sprintTotal})</div>
+      </div>
+      <div class="sprint-stat-box">
+        <div class="hud-label">Total Score</div>
+        <div class="hud-val">${state.score}</div>
+      </div>
+      <div class="sprint-stat-box">
+        <div class="hud-label">Best Streak</div>
+        <div class="hud-val">${state.sprintBestStreak}</div>
+      </div>
+    </div>
+    <div class="sprint-actions">
+      <button class="btn-secondary" id="copyShareBtn" onclick="copyShareResult('${modeTitle}', '${rank}', ${pct})">COPY SCORE TO SHARE</button>
+      <button class="btn-next show" style="margin-top:0;" onclick="continueDeck()">KEEP PLAYING [ENTER] &rarr;</button>
+    </div>
+  `;
+}
+
+function continueDeck() {
+  document.getElementById('sprintSummary').style.display = 'none';
+  document.getElementById('playArea').style.display = 'block';
+  state.idx += 1;
+  if (state.idx >= state.deck.length) {
+    state.deck = shuffle(DATA[state.mode]);
+    state.idx = 0;
+  }
+  renderQuestion();
+}
+
+function copyShareResult(modeTitle, rank, pct) {
+  const text = `CYBER//ARCADE | ${modeTitle} | Rank ${rank} (${pct}% Accuracy, Score: ${state.score}) — Built for everyone in cybersecurity`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyShareBtn');
+    if (btn) btn.textContent = 'COPIED TO CLIPBOARD!';
+  });
+}
+
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    const gameView = document.getElementById('gameView');
+  const gameView = document.getElementById('gameView');
+  if (!gameView.classList.contains('active')) return;
+
+  if (['1', '2', '3', '4'].includes(e.key) && !state.answered) {
+    const idx = Number(e.key) - 1;
+    const buttons = document.querySelectorAll('.btn-choice');
+    if (buttons[idx]) {
+      e.preventDefault();
+      buttons[idx].click();
+    }
+  } else if (e.key === 'Enter') {
+    const summaryVisible = document.getElementById('sprintSummary').style.display === 'block';
     const nextBtn = document.getElementById('nextBtn');
-    if (gameView.classList.contains('active') && nextBtn.classList.contains('show')) {
+    if (summaryVisible) {
+      e.preventDefault();
+      continueDeck();
+    } else if (nextBtn.classList.contains('show')) {
       e.preventDefault();
       nextQuestion();
     }
