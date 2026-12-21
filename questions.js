@@ -2992,6 +2992,18 @@ const DATA = {
       answer: "LOLBin Execution of Remote Malicious HTML Application (HTA)",
       why: "'mshta.exe' fetching and executing a remote '.hta' file over HTTP is a classic Living-off-the-Land malware execution vector."
     }
+      ,{
+      source: "Windows Security Event Log (ID 4624)",
+      log: `EventID=4624 | AccountName=krbtgt | LogonType=3 | SourceNetworkAddress=10.10.14.99 | WorkstationName=WS-FINANCE-04`,
+      options: [
+        "Golden Ticket / Forged Kerberos TGT Activity on Workstation",
+        "Normal Domain Controller SYSVOL Replication",
+        "Scheduled Windows Update Check",
+        "Standard Local SmartCard Sign-In"
+      ],
+      answer: "Golden Ticket / Forged Kerberos TGT Activity on Workstation",
+      why: "The built-in 'krbtgt' service account should never appear authenticating interactively or over the network from a finance workstation."
+    }
   ],
    port: [
     {
