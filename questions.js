@@ -2993,3 +2993,2310 @@ const DATA = {
       why: "'mshta.exe' fetching and executing a remote '.hta' file over HTTP is a classic Living-off-the-Land malware execution vector."
     }
   ],
+   port: [
+    {
+      prompt: "TCP Port 22 is open on a Linux bastion host. Which service is listening?",
+      options: ["SSH (Secure Shell)", "Telnet", "SMTP", "DNS"],
+      answer: "SSH (Secure Shell)",
+      why: "TCP 22 is the standard port for encrypted remote administration via SSH."
+    },
+    {
+      prompt: "An external vulnerability scan finds TCP Port 23 open on a legacy network switch. Why is this a critical finding?",
+      options: ["Telnet transmits usernames and passwords in cleartext", "HTTPS certificates are expired", "DNS zone transfers are enabled", "ICMP pings are blocked"],
+      answer: "Telnet transmits usernames and passwords in cleartext",
+      why: "Telnet (TCP 23) sends all keystrokes and credentials unencrypted over the wire; replace it with SSH (TCP 22)."
+    },
+    {
+      prompt: "Which port and transport protocol does standard DNS name resolution primarily use for quick client queries?",
+      options: ["UDP 53", "TCP 443", "UDP 161", "TCP 25"],
+      answer: "UDP 53",
+      why: "Standard DNS queries use UDP 53 for low-latency single-packet lookups (falling back to TCP 53 for large responses or zone transfers)."
+    },
+    {
+      prompt: "A Windows workstation is exposed directly to the internet on TCP Port 3389. Which remote access protocol is exposed?",
+      options: ["RDP (Remote Desktop Protocol)", "SMB File Sharing", "SNMP Management", "LDAP Directory"],
+      answer: "RDP (Remote Desktop Protocol)",
+      why: "TCP 3389 is Microsoft RDP—exposing it directly to the public internet is one of the top initial-access vectors for ransomware."
+    },
+    {
+      prompt: "Your firewall blocks outbound TCP Port 25 from standard employee workstations. What does this prevent?",
+      options: ["Compromised PCs sending direct SMTP spam/phishing emails", "Employees browsing HTTPS websites", "Automated Windows clock synchronization", "Internal Wi-Fi DHCP renewals"],
+      answer: "Compromised PCs sending direct SMTP spam/phishing emails",
+      why: "TCP 25 is unauthenticated SMTP mail relay; blocking it from user subnets stops spambots."
+    },
+    {
+      prompt: "Which port is used for encrypted web traffic over TLS?",
+      options: ["TCP 443", "TCP 80", "UDP 69", "TCP 110"],
+      answer: "TCP 443",
+      why: "HTTPS runs over TCP 443 using TLS encryption."
+    },
+    {
+      prompt: "An attacker scans your internal subnet for TCP Port 445. What Windows service are they targeting?",
+      options: ["SMB (Server Message Block) file shares", "DNS recursion", "NTP time servers", "Syslog collectors"],
+      answer: "SMB (Server Message Block) file shares",
+      why: "TCP 445 is SMB over TCP/IP, used for Windows file sharing and frequently targeted for lateral movement."
+    },
+    {
+      prompt: "Which port pair does standard unencrypted FTP use for control commands and active data transfer?",
+      options: ["TCP 21 (Control) and TCP 20 (Data)", "TCP 22 and TCP 23", "UDP 67 and UDP 68", "TCP 143 and TCP 993"],
+      answer: "TCP 21 (Control) and TCP 20 (Data)",
+      why: "Classic FTP uses TCP 21 for commands and TCP 20 for data—both in cleartext."
+    },
+    {
+      prompt: "If you replace legacy FTP (TCP 21) with SFTP for secure file transfers, which single port needs to be allowed?",
+      options: ["TCP 22", "TCP 990", "UDP 69", "TCP 445"],
+      answer: "TCP 22",
+      why: "SFTP (SSH File Transfer Protocol) runs entirely over SSH on TCP 22."
+    },
+    {
+      prompt: "UDP Port 123 is permitted outbound from your domain controllers. Which essential infrastructure protocol uses UDP 123?",
+      options: ["NTP (Network Time Protocol)", "SNMP", "TFTP", "RADIUS"],
+      answer: "NTP (Network Time Protocol)",
+      why: "NTP (UDP 123) keeps system clocks synchronized—critical for Kerberos authentication and accurate SIEM log timestamps."
+    },
+    {
+      prompt: "A network engineer uses UDP Port 161 to poll CPU and interface metrics from routers. Which protocol is this?",
+      options: ["SNMP (Simple Network Management Protocol)", "LDAP", "RDP", "Kerberos"],
+      answer: "SNMP (Simple Network Management Protocol)",
+      why: "SNMP agents listen on UDP 161 (and send asynchronous traps to UDP 162)."
+    },
+    {
+      prompt: "Why should SNMPv1 and SNMPv2c on UDP 161 be replaced with SNMPv3?",
+      options: ["SNMPv1/v2c send community strings in cleartext without encryption", "SNMPv1 only works over IPv6", "SNMPv2c requires TCP 443", "SNMPv1 disables routing tables"],
+      answer: "SNMPv1/v2c send community strings in cleartext without encryption",
+      why: "SNMPv3 adds authentication and AES encryption instead of cleartext 'public'/'private' community strings."
+    },
+    {
+      prompt: "Which port is used for encrypted LDAP directory queries (LDAPS)?",
+      options: ["TCP 636", "TCP 389", "TCP 88", "TCP 135"],
+      answer: "TCP 636",
+      why: "Standard LDAP uses TCP 389, while LDAPS (LDAP over TLS) uses TCP 636."
+    },
+    {
+      prompt: "Active Directory clients communicate with Domain Controllers on TCP/UDP Port 88. Which authentication protocol uses port 88?",
+      options: ["Kerberos", "RADIUS", "TACACS+", "NTLM"],
+      answer: "Kerberos",
+      why: "Port 88 is Kerberos ticket authentication in Active Directory environments."
+    },
+    {
+      prompt: "Which two UDP ports handle automatic IP address assignment via DHCP?",
+      options: ["UDP 67 (Server) and UDP 68 (Client)", "UDP 53 and UDP 123", "UDP 161 and UDP 162", "UDP 500 and UDP 4500"],
+      answer: "UDP 67 (Server) and UDP 68 (Client)",
+      why: "DHCP servers listen on UDP 67 and clients receive broadcasts on UDP 68."
+    },
+    {
+      prompt: "A server is listening on TCP Port 1433. Which database engine is running?",
+      options: ["Microsoft SQL Server (MSSQL)", "MySQL / MariaDB", "PostgreSQL", "MongoDB"],
+      answer: "Microsoft SQL Server (MSSQL)",
+      why: "TCP 1433 is the default database engine port for Microsoft SQL Server."
+    },
+    {
+      prompt: "Which default TCP port does MySQL / MariaDB use?",
+      options: ["TCP 3306", "TCP 5432", "TCP 1521", "TCP 6379"],
+      answer: "TCP 3306",
+      why: "MySQL and MariaDB listen on TCP 3306 by default."
+    },
+    {
+      prompt: "You see internal application traffic connecting to TCP Port 5432. Which database is it?",
+      options: ["PostgreSQL", "Oracle Database", "Microsoft SQL Server", "Redis"],
+      answer: "PostgreSQL",
+      why: "TCP 5432 is the standard port for PostgreSQL."
+    },
+    {
+      prompt: "An attacker discovers an unauthenticated Redis cache exposed to the internet on TCP Port 6379. What is the immediate risk?",
+      options: ["Unauthorized data theft and potential remote code execution via config writes", "Expired TLS browser warnings", "DNS amplification reflection", "DHCP lease starvation"],
+      answer: "Unauthorized data theft and potential remote code execution via config writes",
+      why: "Redis (TCP 6379) has no authentication enabled by default in older setups and should never be internet-exposed."
+    },
+    {
+      prompt: "Which port is the default for MongoDB database instances?",
+      options: ["TCP 27017", "TCP 9200", "TCP 3306", "TCP 8080"],
+      answer: "TCP 27017",
+      why: "MongoDB listens on TCP 27017 by default."
+    },
+    {
+      prompt: "A security scan finds Elasticsearch listening without authentication on TCP Port 9200. Why is this urgent?",
+      options: ["Anyone can query, dump, or wipe indexed logs and documents via HTTP REST API", "It blocks outbound email delivery", "It disables local SSH keys", "It causes ARP broadcast loops"],
+      answer: "Anyone can query, dump, or wipe indexed logs and documents via HTTP REST API",
+      why: "Elasticsearch exposes its HTTP JSON API on TCP 9200."
+    },
+    {
+      prompt: "Which port does standard unencrypted Syslog forwarding use?",
+      options: ["UDP 514", "TCP 443", "UDP 69", "TCP 22"],
+      answer: "UDP 514",
+      why: "Traditional Syslog sends log messages over UDP 514 (whereas TLS-encrypted Syslog typically uses TCP 6514)."
+    },
+    {
+      prompt: "TFTP (Trivial File Transfer Protocol) uses UDP Port 69 to push boot images to VoIP phones and switches. Why is TFTP risky on untrusted networks?",
+      options: ["It requires zero authentication and sends files unencrypted", "It uses heavy AES-256 overhead", "It blocks DNS resolution", "It only runs over HTTPS"],
+      answer: "It requires zero authentication and sends files unencrypted",
+      why: "TFTP (UDP 69) has no username/password prompt—anyone who can reach the port can read or write files."
+    },
+    {
+      prompt: "Which port is used for encrypted email retrieval via IMAPS?",
+      options: ["TCP 993", "TCP 143", "TCP 110", "TCP 25"],
+      answer: "TCP 993",
+      why: "Standard IMAP is TCP 143; encrypted IMAPS over TLS is TCP 993."
+    },
+    {
+      prompt: "Which port is used for encrypted POP3S email retrieval?",
+      options: ["TCP 995", "TCP 110", "TCP 587", "TCP 465"],
+      answer: "TCP 995",
+      why: "Unencrypted POP3 uses TCP 110, while encrypted POP3S uses TCP 995."
+    },
+    {
+      prompt: "Modern email clients submit authenticated outbound mail using STARTTLS on which port?",
+      options: ["TCP 587", "TCP 23", "UDP 53", "TCP 139"],
+      answer: "TCP 587",
+      why: "TCP 587 is the standard authenticated mail submission port."
+    },
+    {
+      prompt: "An IPsec site-to-site VPN tunnel negotiates keys and traverses NAT firewalls using which two UDP ports?",
+      options: ["UDP 500 (IKE) and UDP 4500 (NAT-T)", "UDP 67 and UDP 68", "UDP 161 and UDP 162", "UDP 137 and UDP 138"],
+      answer: "UDP 500 (IKE) and UDP 4500 (NAT-T)",
+      why: "ISAKMP/IKE key exchange uses UDP 500, and IPsec NAT-Traversal encapsulates traffic over UDP 4500."
+    },
+    {
+      prompt: "Which protocol uses TCP Port 49 for centralized network device AAA (Authentication, Authorization, Accounting)?",
+      options: ["TACACS+", "RADIUS", "Kerberos", "LDAP"],
+      answer: "TACACS+",
+      why: "Cisco's TACACS+ uses TCP 49 and encrypts the entire payload, unlike RADIUS (which uses UDP 1812/1813)."
+    },
+    {
+      prompt: "Which UDP ports are standard for RADIUS authentication and accounting?",
+      options: ["UDP 1812 and UDP 1813", "UDP 500 and UDP 4500", "UDP 67 and UDP 68", "UDP 514 and UDP 515"],
+      answer: "UDP 1812 and UDP 1813",
+      why: "Modern RADIUS uses UDP 1812 for authentication and UDP 1813 for accounting."
+    },
+    {
+      prompt: "A Docker daemon API is accidentally exposed without TLS on TCP Port 2375. What can an external attacker immediately do?",
+      options: ["Spin up a privileged container and take full root control of the host server", "Only view public Docker Hub images", "Reset the BIOS clock", "Block ICMP ping packets"],
+      answer: "Spin up a privileged container and take full root control of the host server",
+      why: "TCP 2375 is the unencrypted Docker REST API (2376 is TLS)—exposing it gives instant root access."
+    },
+    {
+      prompt: "Which TCP port does the Kubernetes API server (`kube-apiserver`) listen on by default?",
+      options: ["TCP 6443", "TCP 3389", "TCP 21", "TCP 1433"],
+      answer: "TCP 6443",
+      why: "Kubernetes clusters expose their HTTPS control-plane API on TCP 6443."
+    },
+    {
+      prompt: "A penetration tester scans for TCP Port 5985 and 5986 on Windows servers. Which remote management protocol is this?",
+      options: ["WinRM (Windows Remote Management / PowerShell Remoting)", "VNC Desktop Sharing", "Apple AirPlay", "NFS File Sharing"],
+      answer: "WinRM (Windows Remote Management / PowerShell Remoting)",
+      why: "WinRM listens on TCP 5985 (HTTP) and TCP 5986 (HTTPS) for remote PowerShell administration."
+    },
+    {
+      prompt: "Which TCP port range is commonly associated with VNC (Virtual Network Computing) remote screen sharing?",
+      options: ["TCP 5900+", "TCP 20–21", "TCP 80–81", "TCP 443–444"],
+      answer: "TCP 5900+",
+      why: "VNC displays start at TCP 5900 (display :0), 5901 (:1), etc."
+    },
+    {
+      prompt: "Why do security teams block legacy NetBIOS ports (UDP 137–138, TCP 139) on modern networks?",
+      options: ["They leak hostnames/shares and enable NBNS spoofing and credential relay attacks", "They encrypt traffic too slowly", "They conflict with HTTPS port 443", "They disable Wi-Fi roaming"],
+      answer: "They leak hostnames/shares and enable NBNS spoofing and credential relay attacks",
+      why: "NetBIOS over TCP/IP (ports 137–139) is a legacy broadcast protocol abused by tools like Responder."
+    },
+    {
+      prompt: "Which port does Microsoft RPC Endpoint Mapper use to coordinate dynamic RPC services in Active Directory?",
+      options: ["TCP 135", "TCP 22", "UDP 53", "TCP 8080"],
+      answer: "TCP 135",
+      why: "TCP 135 is the Windows RPC Endpoint Mapper used by DCOM, WMI, and AD replication."
+    },
+    {
+      prompt: "A web developer runs a local staging proxy or Tomcat server on TCP Port 8080. Is TCP 8080 encrypted by default?",
+      options: ["No—TCP 8080 is typically plain HTTP unless TLS is explicitly configured", "Yes—8080 is always TLS 1.3", "Yes—it automatically uses IPsec", "Only when accessed from Linux"],
+      answer: "No—TCP 8080 is typically plain HTTP unless TLS is explicitly configured",
+      why: "TCP 8080 and 8000 are alternate HTTP ports and carry cleartext traffic unless wrapped in TLS."
+    },
+    {
+      prompt: "Which protocol uses TCP Port 179 to exchange routing tables between internet autonomous systems?",
+      options: ["BGP (Border Gateway Protocol)", "OSPF", "RIP", "DHCP"],
+      answer: "BGP (Border Gateway Protocol)",
+      why: "BGP peers communicate over TCP 179 to advertise IP prefixes across the internet."
+    },
+    {
+      prompt: "Which port does Network File System (NFSv4) use for Linux/Unix file sharing?",
+      options: ["TCP 2049", "TCP 445", "TCP 3389", "UDP 161"],
+      answer: "TCP 2049",
+      why: "NFS runs on port 2049 (TCP/UDP)."
+    },
+    {
+      prompt: "An attacker discovers TCP Port 111 (`rpcbind` / `portmapper`) open on a Linux server. What information does it leak?",
+      options: ["A directory of all running RPC services and their dynamic ports (like NFS)", "The root user's plaintext password", "Active Wi-Fi WPA3 passphrases", "AWS IAM secret keys"],
+      answer: "A directory of all running RPC services and their dynamic ports (like NFS)",
+      why: "Portmapper (TCP/UDP 111) maps RPC program numbers to ports, aiding service enumeration."
+    },
+    {
+      prompt: "Which port is standard for SIP (Session Initiation Protocol) VoIP call signaling without encryption?",
+      options: ["UDP/TCP 5060", "TCP 443", "UDP 123", "TCP 22"],
+      answer: "UDP/TCP 5060",
+      why: "Unencrypted SIP uses port 5060, while TLS-encrypted SIPS uses TCP 5061."
+    },
+    {
+      prompt: "A security analyst sees outbound traffic to TCP Port 6667–6669 from an infected workstation. Which legacy protocol often used by botnet C2 channels runs on 6667?",
+      options: ["IRC (Internet Relay Chat)", "HTTPS", "SSH", "RDP"],
+      answer: "IRC (Internet Relay Chat)",
+      why: "TCP 6667 is standard IRC, historically used by botnets for command-and-control."
+    },
+    {
+      prompt: "Which port does DNS over TLS (DoT) use to encrypt DNS queries?",
+      options: ["TCP 853", "UDP 53", "TCP 80", "UDP 69"],
+      answer: "TCP 853",
+      why: "DNS over TLS (DoT) runs on dedicated port TCP 853 (whereas DNS over HTTPS uses TCP 443)."
+    },
+    {
+      prompt: "Which port is the default for SOCKS5 proxy servers?",
+      options: ["TCP 1080", "TCP 25", "UDP 53", "TCP 389"],
+      answer: "TCP 1080",
+      why: "SOCKS proxies default to TCP 1080—frequently seen when attackers set up pivot tunnels."
+    },
+    {
+      prompt: "A Splunk Universal Forwarder sends logs to a Splunk Indexer on which default TCP port?",
+      options: ["TCP 9997", "TCP 21", "UDP 123", "TCP 110"],
+      answer: "TCP 9997",
+      why: "Splunk receiving/indexing defaults to TCP 9997 (and Splunk Web defaults to TCP 8000)."
+    },
+    {
+      prompt: "Which port is the default for Grafana monitoring dashboards?",
+      options: ["TCP 3000", "TCP 22", "UDP 161", "TCP 636"],
+      answer: "TCP 3000",
+      why: "Grafana's web interface listens on TCP 3000 by default."
+    },
+    {
+      prompt: "An exposed Jenkins CI/CD server on TCP Port 8080 without authentication allows anyone to open the Script Console. What is the impact?",
+      options: ["Immediate Remote Code Execution (RCE) on the build server via Groovy scripts", "Only read-only CSS theme changes", "Automatic DNSSEC signing", "Harmless ping flood"],
+      answer: "Immediate Remote Code Execution (RCE) on the build server via Groovy scripts",
+      why: "Jenkins' Groovy Script Console executes arbitrary OS commands on the underlying server."
+    },
+    {
+      prompt: "Which protocol uses UDP Port 5353 for zero-configuration local hostname discovery (Bonjour / Avahi)?",
+      options: ["mDNS (Multicast DNS)", "BGP", "TACACS+", "SFTP"],
+      answer: "mDNS (Multicast DNS)",
+      why: "mDNS operates on UDP 5353 using multicast address 224.0.0.251."
+    },
+    {
+      prompt: "Which port is used for Oracle Database TNS Listener connections by default?",
+      options: ["TCP 1521", "TCP 3306", "TCP 5432", "TCP 27017"],
+      answer: "TCP 1521",
+      why: "Oracle Database listens on TCP 1521 by default."
+    },
+    {
+      prompt: "A network firewall rule states: `ALLOW TCP ANY -> DMZ_WEB_VIP:443`. Is this a standard rule for a public web server?",
+      options: ["Yes—public websites must accept inbound HTTPS (TCP 443) from any client IP", "No—port 443 must always be blocked from the internet", "No—websites run on UDP 53", "No—TCP 443 is only for printers"],
+      answer: "Yes—public websites must accept inbound HTTPS (TCP 443) from any client IP",
+      why: "Allowing inbound TCP 443 to a DMZ web server is standard practice for hosting public HTTPS sites."
+    },
+    {
+      prompt: "Which port does PPTP (an outdated, cryptographically broken VPN protocol) use?",
+      options: ["TCP 1723", "TCP 443", "UDP 51820", "TCP 22"],
+      answer: "TCP 1723",
+      why: "PPTP uses TCP 1723 and GRE—it suffers from severe MS-CHAPv2 vulnerabilities and should be replaced by WireGuard (UDP 51820) or IPsec."
+    }
+      ,{
+      prompt: "Which UDP port does WireGuard modern VPN tunneling use by default?",
+      options: ["UDP 51820", "TCP 1723", "TCP 23", "UDP 69"],
+      answer: "UDP 51820",
+      why: "WireGuard listens on UDP 51820 by default and stays silent unless packets carry a valid cryptographic handshake."
+    },
+    {
+      prompt: "An internal IoT device is making outbound connections on TCP Port 1883. Which lightweight messaging protocol uses port 1883?",
+      options: ["MQTT (unencrypted)", "HTTPS", "SSH", "Kerberos"],
+      answer: "MQTT (unencrypted)",
+      why: "IoT sensors commonly use MQTT on TCP 1883 (cleartext) or TCP 8883 (MQTT over TLS)."
+    },
+    {
+      prompt: "Which port secures MQTT IoT messaging with TLS encryption?",
+      options: ["TCP 8883", "TCP 1883", "TCP 80", "UDP 161"],
+      answer: "TCP 8883",
+      why: "TCP 8883 is the IANA-assigned port for MQTT over TLS."
+    },
+    {
+      prompt: "A Linux server has TCP Port 514 open instead of UDP 514. Which reliable log transport typically uses TCP 514 or TCP 6514?",
+      options: ["Syslog over TCP / TLS", "Anonymous FTP", "DHCP Relay", "NTP Sync"],
+      answer: "Syslog over TCP / TLS",
+      why: "Syslog over TCP (514) or TLS (6514) guarantees ordered log delivery without dropping packets like UDP."
+    },
+    {
+      prompt: "Which port is the default for Apache Kafka message brokers?",
+      options: ["TCP 9092", "TCP 443", "UDP 53", "TCP 22"],
+      answer: "TCP 9092",
+      why: "Apache Kafka brokers listen on TCP 9092 by default."
+    },
+    {
+      prompt: "A penetration tester finds TCP Port 873 open on a backup server. Which file synchronization daemon uses port 873?",
+      options: ["rsync", "Telnet", "SNMP", "RADIUS"],
+      answer: "rsync",
+      why: "The rsync daemon listens on TCP 873; if misconfigured without authentication, attackers can download entire backup trees."
+    },
+    {
+      prompt: "Which TCP port is used for encrypted SMTP email submission using implicit TLS (SMTPS)?",
+      options: ["TCP 465", "TCP 25", "TCP 110", "TCP 143"],
+      answer: "TCP 465",
+      why: "TCP 465 is implicit TLS email submission, while TCP 587 uses STARTTLS."
+    },
+    {
+      prompt: "An attacker scans for TCP Port 1194 on your perimeter firewall. Which popular open-source VPN software defaults to port 1194?",
+      options: ["OpenVPN", "WireGuard", "PPTP", "Cisco TACACS+"],
+      answer: "OpenVPN",
+      why: "OpenVPN defaults to UDP/TCP 1194."
+    },
+    {
+      prompt: "Which port is the default for RabbitMQ AMQP message queues?",
+      options: ["TCP 5672", "TCP 3389", "UDP 123", "TCP 21"],
+      answer: "TCP 5672",
+      why: "RabbitMQ uses TCP 5672 for AMQP traffic (and TCP 15672 for its web management console)."
+    },
+    {
+      prompt: "A cloud security audit flags TCP Port 27017 open to `0.0.0.0/0` on a production VM. What is exposed?",
+      options: ["MongoDB database instance", "SSH bastion", "Nginx HTTPS proxy", "DNS authoritative server"],
+      answer: "MongoDB database instance",
+      why: "Exposing TCP 27017 publicly invites automated bots that wipe MongoDB collections and leave ransom notes."
+    },
+    {
+      prompt: "Which port does Prometheus time-series monitoring server use for its web UI and API by default?",
+      options: ["TCP 9090", "TCP 3000", "TCP 22", "UDP 53"],
+      answer: "TCP 9090",
+      why: "Prometheus runs on TCP 9090 by default."
+    },
+    {
+      prompt: "A network printer is listening on TCP Port 9100 (RAW / JetDirect). Why should TCP 9100 be segmented on a printer VLAN?",
+      options: ["Anyone who can reach TCP 9100 can send raw PostScript/PJL commands or dump print jobs", "It uses too much DNS bandwidth", "It disables DHCP on switches", "It forces all laptops onto 2.4 GHz Wi-Fi"],
+      answer: "Anyone who can reach TCP 9100 can send raw PostScript/PJL commands or dump print jobs",
+      why: "RAW printing on TCP 9100 lacks authentication and can be abused to read printer memory or pivot on flat networks."
+    },
+    {
+      prompt: "Which port does Windows Global Catalog LDAP queries use in multi-domain Active Directory environments?",
+      options: ["TCP 3268 (and TCP 3269 for TLS)", "TCP 80", "UDP 69", "TCP 25"],
+      answer: "TCP 3268 (and TCP 3269 for TLS)",
+      why: "Active Directory Global Catalog searches run over TCP 3268 (cleartext) and TCP 3269 (LDAPS)."
+    },
+    {
+      prompt: "An external scan shows TCP Port 110 open on an old mail server. Which unencrypted mail protocol is running?",
+      options: ["POP3", "IMAPS", "SSH", "SFTP"],
+      answer: "POP3",
+      why: "TCP 110 is cleartext POP3; replace it with POP3S on TCP 995."
+    },
+    {
+      prompt: "Which port is the default for Memcached distributed memory caching?",
+      options: ["TCP/UDP 11211", "TCP 443", "TCP 22", "UDP 123"],
+      answer: "TCP/UDP 11211",
+      why: "Exposed UDP 11211 Memcached servers have been heavily abused for massive DDoS amplification attacks."
+    },
+    {
+      prompt: "Why is exposing UDP Port 11211 (Memcached) or UDP Port 1900 (SSDP) to the internet dangerous even if no sensitive data is stored?",
+      options: ["Attackers spoof victim IPs to bounce massive DDoS amplification traffic off them", "It corrupts local NTFS hard drives", "It resets Active Directory KRBTGT passwords", "It disables browser TLS 1.3"],
+      answer: "Attackers spoof victim IPs to bounce massive DDoS amplification traffic off them",
+      why: "Connectionless UDP protocols that return large responses to small requests are prime DDoS reflection amplifiers."
+    },
+    {
+      prompt: "Which port does HTTP/3 (QUIC) use for encrypted web transport?",
+      options: ["UDP 443", "TCP 21", "UDP 69", "TCP 23"],
+      answer: "UDP 443",
+      why: "HTTP/3 runs over QUIC on UDP 443 for faster multiplexed connections."
+    },
+    {
+      prompt: "A security analyst notices outbound TCP Port 9001 and 9030 connections from a corporate workstation. Which anonymity network commonly uses those ports?",
+      options: ["Tor (The Onion Router)", "Microsoft Teams", "Windows Update", "Apple iCloud"],
+      answer: "Tor (The Onion Router)",
+      why: "Tor relays and directory authorities frequently operate on TCP 9001 and 9030."
+    },
+    {
+      prompt: "Which TCP port is used by default for HashiCorp Vault secret management APIs?",
+      options: ["TCP 8200", "TCP 22", "UDP 53", "TCP 1433"],
+      answer: "TCP 8200",
+      why: "HashiCorp Vault listens on TCP 8200 by default."
+    },
+    {
+      prompt: "An engineer connects to a Cassandra NoSQL database cluster. Which default CQL client port is used?",
+      options: ["TCP 9042", "TCP 3306", "TCP 5432", "TCP 1521"],
+      answer: "TCP 9042",
+      why: "Apache Cassandra native CQL clients connect on TCP 9042."
+    },
+    {
+      prompt: "Which port is the default for etcd, the distributed key-value store backing Kubernetes clusters?",
+      options: ["TCP 2379", "TCP 80", "UDP 161", "TCP 25"],
+      answer: "TCP 2379",
+      why: "etcd listens on TCP 2379 for client requests; exposing it without client cert auth compromises the entire Kubernetes cluster."
+    },
+    {
+      prompt: "A Windows firewall rule allows TCP Port 139. Which legacy Windows networking service uses TCP 139?",
+      options: ["NetBIOS Session Service (legacy SMB)", "HTTPS Web Server", "SSH File Transfer", "NTP Clock Sync"],
+      answer: "NetBIOS Session Service (legacy SMB)",
+      why: "TCP 139 carries SMB over NetBIOS, whereas modern SMB runs directly over TCP 445."
+    },
+    {
+      prompt: "Which port does Apple Remote Desktop (ARD) and screen sharing primarily use on macOS?",
+      options: ["TCP/UDP 3283 and TCP 5900", "TCP 3389", "TCP 23", "UDP 69"],
+      answer: "TCP/UDP 3283 and TCP 5900",
+      why: "macOS Screen Sharing uses VNC (TCP 5900) and Apple Remote Desktop uses port 3283."
+    },
+    {
+      prompt: "A Linux administrator configures a Cockpit web management console. Which default TCP port does Cockpit listen on?",
+      options: ["TCP 9090", "TCP 21", "UDP 53", "TCP 110"],
+      answer: "TCP 9090",
+      why: "Red Hat / Linux Cockpit web admin console listens on TCP 9090 over HTTPS."
+    },
+    {
+      prompt: "Which port is used for encrypted FTPS (FTP over implicit TLS)?",
+      options: ["TCP 990", "TCP 22", "TCP 23", "UDP 69"],
+      answer: "TCP 990",
+      why: "Implicit FTPS uses TCP 990, whereas SFTP uses SSH on TCP 22."
+    },
+    {
+      prompt: "An industrial control network uses Modbus TCP to communicate with PLCs. Which well-known port does Modbus TCP use?",
+      options: ["TCP 502", "TCP 443", "UDP 53", "TCP 22"],
+      answer: "TCP 502",
+      why: "Modbus TCP uses TCP 502 and lacks built-in encryption or authentication, requiring strict OT network segmentation."
+    },
+    {
+      prompt: "Which port does DNP3 (Distributed Network Protocol) use in electric grid and water SCADA systems?",
+      options: ["TCP/UDP 20000", "TCP 80", "UDP 123", "TCP 25"],
+      answer: "TCP/UDP 20000",
+      why: "DNP3 operates on port 20000 in utility and industrial SCADA environments."
+    },
+    {
+      prompt: "A database admin connects to Microsoft SQL Server Browser service to discover named instances. Which UDP port does SQL Browser use?",
+      options: ["UDP 1434", "TCP 443", "UDP 53", "TCP 22"],
+      answer: "UDP 1434",
+      why: "SQL Server Browser listens on UDP 1434 (historically targeted by the SQL Slammer worm)."
+    },
+    {
+      prompt: "Which port is standard for Squid HTTP caching proxy servers?",
+      options: ["TCP 3128", "TCP 21", "UDP 161", "TCP 636"],
+      answer: "TCP 3128",
+      why: "Squid proxy defaults to TCP 3128."
+    },
+    {
+      prompt: "A developer exposes a Jupyter Notebook server on TCP Port 8888 without a password or token. What is the immediate risk?",
+      options: ["Anyone can open a Python terminal in the browser and execute OS commands", "Only static HTML images are viewable", "DNS recursion is disabled", "SSL certificates expire immediately"],
+      answer: "Anyone can open a Python terminal in the browser and execute OS commands",
+      why: "Jupyter Notebooks execute arbitrary Python and shell commands on the host machine."
+    },
+    {
+      prompt: "Which TCP port is the default for Neo4j graph databases (often used by BloodHound for AD attack path mapping)?",
+      options: ["TCP 7474 (HTTP) and TCP 7687 (Bolt)", "TCP 22 and TCP 23", "UDP 67 and UDP 68", "TCP 110 and TCP 143"],
+      answer: "TCP 7474 (HTTP) and TCP 7687 (Bolt)",
+      why: "Neo4j exposes its browser UI on TCP 7474 and Bolt protocol on TCP 7687."
+    },
+    {
+      prompt: "A firewall blocks outbound TCP Port 6667 and TCP 1337 from user subnets. Why are these ports often blocked by default?",
+      options: ["They are rarely used by legitimate business apps and frequently used by malware/C2 tools", "They carry Windows Update traffic", "They handle DHCP IP leases", "They encrypt corporate email"],
+      answer: "They are rarely used by legitimate business apps and frequently used by malware/C2 tools",
+      why: "Restricting non-standard outbound ports reduces the chance of default C2 payloads connecting out."
+    },
+    {
+      prompt: "Which port does Samba on Linux use to provide Windows-compatible file and print sharing?",
+      options: ["TCP 445", "TCP 22", "UDP 53", "TCP 25"],
+      answer: "TCP 445",
+      why: "Samba implements the SMB/CIFS protocol on TCP 445."
+    },
+    {
+      prompt: "An external vulnerability scan finds TCP Port 2121 or 8021 open, returning `220 ProFTPD Server`. What is happening?",
+      options: ["An administrator moved FTP to an alternate port, which still sends passwords in cleartext", "It is an encrypted SFTP server", "It is a Kubernetes API node", "It is a DNS root server"],
+      answer: "An administrator moved FTP to an alternate port, which still sends passwords in cleartext",
+      why: "Security through obscurity (changing port numbers) does not encrypt cleartext FTP traffic."
+    },
+    {
+      prompt: "Which UDP port does SNMP Traps use when network devices push urgent alerts to a monitoring server?",
+      options: ["UDP 162", "UDP 161", "UDP 53", "UDP 123"],
+      answer: "UDP 162",
+      why: "SNMP polling uses UDP 161, while asynchronous device Traps are sent to UDP 162."
+    },
+    {
+      prompt: "A web server listens on TCP Port 8443. What does 8443 usually indicate?",
+      options: ["An alternate HTTPS (TLS-encrypted) web interface or admin console", "Cleartext Telnet access", "Unencrypted DNS zone transfer", "Active Directory Kerberos"],
+      answer: "An alternate HTTPS (TLS-encrypted) web interface or admin console",
+      why: "TCP 8443 is the standard alternate port for HTTPS services (like Tomcat SSL or firewall admin panels)."
+    },
+    {
+      prompt: "Which port does NetFlow / IPFIX network telemetry typically use to send flow records to a collector?",
+      options: ["UDP 2055", "TCP 443", "TCP 22", "UDP 67"],
+      answer: "UDP 2055",
+      why: "Cisco NetFlow collectors commonly listen on UDP 2055 (or 9995)."
+    },
+    {
+      prompt: "An internal host sends SMB traffic over TCP Port 445 to an external IP on the internet. Should perimeter firewalls allow outbound TCP 445?",
+      options: ["No, outbound TCP 445 should always be blocked to prevent external NTLM hash capture", "Yes, websites need TCP 445 to load images", "Yes, DNS relies on TCP 445", "Yes, email attachments use TCP 445"],
+      answer: "No, outbound TCP 445 should always be blocked to prevent external NTLM hash capture",
+      why: "Blocking outbound SMB (TCP 445) prevents attackers from coercing Windows clients into leaking NetNTLMv2 hashes over the internet."
+    },
+    {
+      prompt: "Which port does PostgreSQL use by default, and should it be accessible from the public internet?",
+      options: ["TCP 5432, and it should be restricted to private app subnets only", "TCP 3306, and it should be open to 0.0.0.0/0", "UDP 53, and it should be public", "TCP 25, and it should be open to everyone"],
+      answer: "TCP 5432, and it should be restricted to private app subnets only",
+      why: "Databases (TCP 5432) belong in isolated private subnets accessible only by authorized application servers."
+    },
+    {
+      prompt: "Which protocol uses TCP Port 119 for legacy Usenet newsgroups?",
+      options: ["NNTP (Network News Transfer Protocol)", "NTP", "SNMP", "LDAP"],
+      answer: "NNTP (Network News Transfer Protocol)",
+      why: "NNTP runs on TCP 119 (and NNTPS over TLS uses TCP 563)."
+    },
+    {
+      prompt: "A cloud load balancer listens on TCP 80 and immediately returns `HTTP 301 Moved Permanently` to `https://...` on TCP 443. Is this good security practice?",
+      options: ["Yes, redirecting HTTP (80) to HTTPS (443) ensures users always get encrypted connections", "No, TCP 80 must never redirect to TCP 443", "No, HTTP 301 deletes browser cookies", "No, HTTPS runs on TCP 21"],
+      answer: "Yes, redirecting HTTP (80) to HTTPS (443) ensures users always get encrypted connections",
+      why: "Accepting HTTP on port 80 solely to issue a 301 redirect to HTTPS (443) + HSTS is standard web hardening."
+    },
+    {
+      prompt: "Which port does Active Directory Web Services (ADWS) use to allow PowerShell ActiveDirectory module queries?",
+      options: ["TCP 9389", "TCP 80", "UDP 69", "TCP 23"],
+      answer: "TCP 9389",
+      why: "Active Directory Web Services listens on TCP 9389 on Domain Controllers."
+    },
+    {
+      prompt: "An attacker discovers TCP Port 5000 open on a developer server running an unauthenticated Docker Registry v2. What can they do?",
+      options: ["Pull proprietary container images or push poisoned images into deployments", "Only view server CPU temperature", "Reset local Wi-Fi passwords", "Block ICMP pings"],
+      answer: "Pull proprietary container images or push poisoned images into deployments",
+      why: "Private Docker registries often run on TCP 5000 and must require authentication and TLS."
+    },
+    {
+      prompt: "Which port does Remote Desktop Gateway (RD Gateway) use to encapsulate RDP traffic over HTTPS?",
+      options: ["TCP 443", "TCP 3389", "TCP 23", "UDP 69"],
+      answer: "TCP 443",
+      why: "RD Gateway wraps RDP inside HTTPS (TCP 443), avoiding direct internet exposure of TCP 3389."
+    },
+    {
+      prompt: "Which port is the default for Microsoft Exchange / Outlook RPC over HTTP or MAPI over HTTP?",
+      options: ["TCP 443", "TCP 21", "UDP 161", "TCP 23"],
+      answer: "TCP 443",
+      why: "Modern Exchange client access protocols operate over HTTPS on TCP 443."
+    },
+    {
+      prompt: "A network scan detects UDP Port 1900 open on a corporate laptop. Which consumer discovery protocol uses UDP 1900?",
+      options: ["SSDP / UPnP (Universal Plug and Play)", "Kerberos", "BGP", "SFTP"],
+      answer: "SSDP / UPnP (Universal Plug and Play)",
+      why: "UPnP/SSDP uses UDP 1900 and should be disabled on enterprise networks and perimeter routers."
+    },
+    {
+      prompt: "Which port does Cisco Smart Install (a legacy switch provisioning feature often abused to steal configs) use?",
+      options: ["TCP 4786", "TCP 443", "UDP 53", "TCP 22"],
+      answer: "TCP 4786",
+      why: "Cisco Smart Install listens on TCP 4786 and has been widely exploited when left exposed."
+    },
+    {
+      prompt: "Which TCP port is used by default for Wazuh / OSSEC host-based IDS agent communication?",
+      options: ["TCP 1514", "TCP 80", "UDP 53", "TCP 25"],
+      answer: "TCP 1514",
+      why: "Wazuh and OSSEC agents report telemetry to the manager over TCP 1514 (and enroll on TCP 1515)."
+    },
+    {
+      prompt: "You see established connections on TCP Port 443 to a known cloud storage provider, while TCP Port 22 is blocked outbound. Why do attackers favor TCP 443 for C2 traffic?",
+      options: ["Outbound TCP 443 is almost always allowed through firewalls and blends in with normal HTTPS web traffic", "TCP 443 bypasses CPU limits", "TCP 443 disables antivirus automatically", "TCP 443 requires no IP routing"],
+      answer: "Outbound TCP 443 is almost always allowed through firewalls and blends in with normal HTTPS web traffic",
+      why: "Using HTTPS (TCP 443) lets malware blend into normal encrypted web traffic unless TLS inspection is enabled."
+    },
+    {
+      prompt: "Which port does Icinga / Nagios NRPE remote monitoring agent listen on by default?",
+      options: ["TCP 5666", "TCP 21", "UDP 67", "TCP 110"],
+      answer: "TCP 5666",
+      why: "Nagios NRPE defaults to TCP 5666."
+    }
+  ],
+  url: [
+     {
+      context: "Microsoft 365 SSO login prompt from an email link",
+      url: "https://session-verify.co",
+      answer: "Trap",
+      why: "Subdomain spoofing: the actual registered domain is 'session-verify.co', not 'microsoftonline.com'."
+    },
+    {
+      context: "Checking your GitHub pull requests",
+      url: "https://github.com",
+      answer: "Safe",
+      why: "Official HTTPS URL on github.com."
+    },
+    {
+      context: "Bank of America online banking sign-in",
+      url: "https://bankofamerica.com",
+      answer: "Safe",
+      why: "Legitimate subdomain ('secure') under the official 'bankofamerica.com' domain."
+    },
+    {
+      context: "Google Drive shared document link",
+      url: "https://198.51.100",
+      answer: "Trap",
+      why: "URL credential-prefix trick: everything before the '@' symbol is ignored as a username, sending your browser to IP 198.51.100.77."
+    },
+    {
+      context: "Signing into AWS Management Console",
+      url: "https://amazon.com",
+      answer: "Safe",
+      why: "Official AWS regional console subdomain under 'amazon.com'."
+    },
+    {
+      context: "PayPal invoice dispute link",
+      url: "https://paypa1.com",
+      answer: "Trap",
+      why: "Typosquatting: the lowercase 'l' in PayPal is replaced with the number '1' ('paypa1.com')."
+    },
+    {
+      context: "Opening a Zoom meeting from your calendar",
+      url: "https://zoom.us",
+      answer: "Safe",
+      why: "Valid enterprise subdomain under Zoom's official 'zoom.us' domain."
+    },
+    {
+      context: "Okta single sign-on redirect",
+      url: "https://company-okta.com",
+      answer: "Trap",
+      why: "Lookalike domain ('company-okta.com') instead of the official 'okta.com' subdomain."
+    },
+    {
+      context: "Downloading the latest Python release",
+      url: "https://python.org",
+      answer: "Safe",
+      why: "Official Python Software Foundation domain ('python.org') over HTTPS."
+    },
+    {
+      context: "DocuSign contract signature request",
+      url: "https://docusign.net",
+      answer: "Safe",
+      why: "Official DocuSign regional signing domain ('docusign.net')."
+    },
+    {
+      context: "Apple ID password reset page",
+      url: "https://account-recovery.info",
+      answer: "Trap",
+      why: "The real domain is 'account-recovery.info', using 'apple.com' as a deceptive subdomain."
+    },
+    {
+      context: "Checking a CVE advisory on NIST NVD",
+      url: "https://nist.gov",
+      answer: "Safe",
+      why: "Official US government '.gov' vulnerability database domain ('nist.gov')."
+    },
+    {
+      context: "Internal HR Workday portal bookmark",
+      url: "http://10.24.8",
+      answer: "Trap",
+      why: "Unencrypted HTTP on a raw private IP serving a '.php' page instead of the official HTTPS 'myworkday.com' portal."
+    },
+    {
+      context: "Slack workspace desktop authorization",
+      url: "https://slack.com",
+      answer: "Safe",
+      why: "Official Slack web client domain ('slack.com')."
+    },
+    {
+      context: "Amazon Prime membership renewal notice",
+      url: "https://com-billing-update.net",
+      answer: "Trap",
+      why: "Deceptive hyphenated domain: the actual domain is 'com-billing-update.net', not 'amazon.com'."
+    },
+    {
+      context: "Reading Cloudflare DNS documentation",
+      url: "https://cloudflare.com",
+      answer: "Safe",
+      why: "Official Cloudflare developer documentation subdomain ('cloudflare.com')."
+    },
+    {
+      context: "Google OAuth consent prompt",
+      url: "https://google.com",
+      answer: "Safe",
+      why: "Authentic Google Accounts OAuth endpoint on 'google.com'."
+    },
+    {
+      context: "FedEx package tracking link from SMS",
+      url: "https://track-parcel-id.xyz",
+      answer: "Trap",
+      why: "The real domain is 'track-parcel-id.xyz' using a '.xyz' TLD frequently abused for smishing."
+    },
+    {
+      context: "Microsoft Azure Portal dashboard",
+      url: "https://azure.com",
+      answer: "Safe",
+      why: "Official Microsoft Azure management portal ('azure.com')."
+    },
+    {
+      context: "LinkedIn recruiter message link",
+      url: "https://linkedln.com",
+      answer: "Trap",
+      why: "Typosquatting: the 'i' in LinkedIn is replaced with a lowercase 'L' ('linkedln.com')."
+    },
+    {
+      context: "Downloading Visual Studio Code",
+      url: "https://visualstudio.com",
+      answer: "Safe",
+      why: "Official Microsoft Visual Studio Code download domain ('visualstudio.com')."
+    },
+    {
+      context: "Dropbox shared PDF invoice",
+      url: "https://dropbox.com",
+      answer: "Safe",
+      why: "Standard HTTPS Dropbox file share link on 'dropbox.com'."
+    },
+    {
+      context: "Chase Bank security alert link",
+      url: "https://chase-verify-alert.com",
+      answer: "Trap",
+      why: "Unofficial domain ('chase-verify-alert.com') instead of 'chase.com'."
+    },
+    {
+      context: "Checking MITRE ATT&CK technique details",
+      url: "https://mitre.org",
+      answer: "Safe",
+      why: "Official MITRE ATT&CK knowledge base domain ('attack.mitre.org')."
+    },
+    {
+      context: "Open redirect abuse on a legitimate site",
+      url: "https://google.com",
+      answer: "Trap",
+      why: "Open redirect parameter ('?q=') bouncing you away from Google directly to an external '.ru' phishing site."
+    },
+    {
+      context: "Signing into Atlassian Jira",
+      url: "https://atlassian.com",
+      answer: "Safe",
+      why: "Official Atlassian identity login domain ('atlassian.com')."
+    },
+    {
+      context: "Punycode / IDN homograph attack link",
+      url: "https://xn--microsft-90a.com",
+      answer: "Trap",
+      why: "Punycode ('xn--') domain impersonating Microsoft using lookalike Unicode characters."
+    },
+    {
+      context: "Checking Stripe payment dashboard",
+      url: "https://stripe.com",
+      answer: "Safe",
+      why: "Official Stripe dashboard domain ('stripe.com')."
+    },
+    {
+      context: "IRS tax transcript download link",
+      url: "https://irs.gov",
+      answer: "Safe",
+      why: "Official US Internal Revenue Service domain ('irs.gov')."
+    },
+    {
+      context: "Urgent Netflix billing update link",
+      url: "https://user-billing-renew.com",
+      answer: "Trap",
+      why: "The registered domain is 'user-billing-renew.com', not 'netflix.com'."
+    },
+    {
+      context: "Viewing a Trello project board",
+      url: "https://trello.com",
+      answer: "Safe",
+      why: "Official Trello domain ('trello.com')."
+    },
+    {
+      context: "Downloading a Windows security patch",
+      url: "http://download-cdn.net",
+      answer: "Trap",
+      why: "Unencrypted HTTP link on an unofficial domain ('download-cdn.net') serving a raw '.exe' file."
+    },
+    {
+      context: "Checking Have I Been Pwned for breach exposure",
+      url: "https://haveibeenpwned.com",
+      answer: "Safe",
+      why: "Official HTTPS domain for the Have I Been Pwned breach notification service."
+    },
+    {
+      context: "Adobe Creative Cloud sign-in",
+      url: "https://adobe.com",
+      answer: "Safe",
+      why: "Official Adobe authentication subdomain under 'adobe.com'."
+    },
+    {
+      context: "Salesforce CRM login from email",
+      url: "https://saiesforce.com",
+      answer: "Trap",
+      why: "Homoglyph trick: a capital 'I' replaces the lowercase 'l' in 'saIesforce.com'."
+    },
+    {
+      context: "Reading OWASP Top 10 security documentation",
+      url: "https://owasp.org",
+      answer: "Safe",
+      why: "Official OWASP Foundation domain ('owasp.org')."
+    },
+    {
+      context: "USPS redelivery fee prompt",
+      url: "https://usps-redelivery-schedule.top",
+      answer: "Trap",
+      why: "Fake domain on a '.top' TLD instead of the official 'usps.com' domain."
+    },
+    {
+      context: "Signing into CrowdStrike Falcon US-1 console",
+      url: "https://crowdstrike.com",
+      answer: "Safe",
+      why: "Official CrowdStrike Falcon console URL ('crowdstrike.com')."
+    },
+    {
+      context: "Data URI phishing page in browser address bar",
+      url: "data:text/html;base64,PGh0bWw+PGZvcm0gYWN0aW9uPSJodHRwOi8vZXZpbC5jb20iPg==",
+      answer: "Trap",
+      why: "A 'data:text/html' URI renders a local fake login page right inside the browser without hosting a domain."
+    },
+    {
+      context: "Checking CISA Known Exploited Vulnerabilities catalog",
+      url: "https://cisa.gov",
+      answer: "Safe",
+      why: "Official US Cybersecurity and Infrastructure Security Agency domain ('cisa.gov')."
+    },
+    {
+      context: "ServiceNow IT support ticket link",
+      url: "https://service-now.com",
+      answer: "Safe",
+      why: "Official ServiceNow enterprise instance domain ('service-now.com')."
+    },
+    {
+      context: "Wells Fargo account verification link",
+      url: "https://online-secure-auth.com",
+      answer: "Trap",
+      why: "The actual domain is 'online-secure-auth.com', not 'wellsfargo.com'."
+    },
+    {
+      context: "Checking Docker Hub official Nginx image",
+      url: "https://docker.com",
+      answer: "Safe",
+      why: "Official Docker Hub domain ('docker.com')."
+    },
+    {
+      context: "Microsoft Teams voice message notification link",
+      url: "https://audio-player.live",
+      answer: "Trap",
+      why: "Subdomain spoofing: the real domain is 'audio-player.live', not 'microsoft.com'."
+    },
+    {
+      context: "Accessing Google Cloud Console",
+      url: "https://google.com",
+      answer: "Safe",
+      why: "Official Google Cloud Platform console domain ('google.com')."
+    },
+    {
+      context: "Bitwarden web vault sign-in",
+      url: "https://bitwarden.com",
+      answer: "Safe",
+      why: "Official Bitwarden web vault domain ('bitwarden.com')."
+    },
+    {
+      context: "DHL customs clearance payment link",
+      url: "https://express-duty-pay.org",
+      answer: "Trap",
+      why: "The actual domain is 'express-duty-pay.org', using 'dhl.com' as a prefix subdomain."
+    },
+    {
+      context: "Checking Let's Encrypt documentation",
+      url: "https://letsencrypt.org",
+      answer: "Safe",
+      why: "Official Let's Encrypt certificate authority domain ('letsencrypt.org')."
+    },
+    {
+      context: "GitHub OAuth app authorization prompt",
+      url: "https://github.com",
+      answer: "Safe",
+      why: "Official GitHub OAuth authorization endpoint on 'github.com'."
+    },
+    {
+      context: "Zoom software update prompt from a browser popup",
+      url: "https://zoom-us-download.com",
+      answer: "Trap",
+      why: "Trojanized installer hosted on 'zoom-us-download.com' instead of the official 'zoom.us' domain."
+    }
+        ,{
+      context: "Signing into Datadog observability dashboard",
+      url: "https://datadoghq.com",
+      answer: "Safe",
+      why: "Official Datadog web application domain ('datadoghq.com')."
+    },
+    {
+      context: "Microsoft 365 quarantine release link",
+      url: "https://quarantine-msg.net",
+      answer: "Trap",
+      why: "Subdomain spoofing: the actual registered domain is 'quarantine-msg.net', not 'office.com'."
+    },
+    {
+      context: "Checking CVE details on CVE.org",
+      url: "https://cve.org",
+      answer: "Safe",
+      why: "Official CVE program domain ('cve.org')."
+    },
+    {
+      context: "Intuit QuickBooks invoice payment portal",
+      url: "https://quickbooks-intuit-billing.com",
+      answer: "Trap",
+      why: "Unofficial lookalike domain ('quickbooks-intuit-billing.com') instead of 'intuit.com'."
+    },
+    {
+      context: "Accessing Cisco Meraki cloud dashboard",
+      url: "https://meraki.com",
+      answer: "Safe",
+      why: "Official Cisco Meraki cloud management domain ('meraki.com')."
+    },
+    {
+      context: "WhatsApp Web QR code pairing page",
+      url: "https://web-whatsapp-connect.org",
+      answer: "Trap",
+      why: "Scam domain ('web-whatsapp-connect.org') designed to hijack WhatsApp Web sessions; the real URL is 'whatsapp.com'."
+    },
+    {
+      context: "Downloading Ubuntu Server ISO image",
+      url: "https://ubuntu.com",
+      answer: "Safe",
+      why: "Official Canonical Ubuntu download domain ('ubuntu.com')."
+    },
+    {
+      context: "Capital One credit card fraud alert link",
+      url: "https://card-check.info",
+      answer: "Trap",
+      why: "The registered domain is 'card-check.info', using 'capitalone.com' as a deceptive subdomain."
+    },
+    {
+      context: "Checking Notion team wiki workspace",
+      url: "https://notion.so",
+      answer: "Safe",
+      why: "Official Notion domain ('notion.so')."
+    },
+    {
+      context: "Spotify Family plan payment update",
+      url: "https://spotlfy.com",
+      answer: "Trap",
+      why: "Typosquatting: the 'i' in Spotify is replaced with a lowercase 'L' ('spotlfy.com')."
+    },
+    {
+      context: "Signing into SentinelOne management console",
+      url: "https://sentinelone.net",
+      answer: "Safe",
+      why: "Official SentinelOne cloud tenant domain ('sentinelone.net')."
+    },
+    {
+      context: "Shortened URL in an urgent HR payroll email",
+      url: "https://bit.ly",
+      answer: "Trap",
+      why: "Public URL shorteners in urgent payroll emails mask the true destination and bypass basic link inspection."
+    },
+    {
+      context: "Reading Wireshark protocol documentation",
+      url: "https://wireshark.org",
+      answer: "Safe",
+      why: "Official Wireshark Foundation domain ('wireshark.org')."
+    },
+    {
+      context: "Adobe Acrobat PDF viewer update prompt",
+      url: "http://adobe-reader-update.co",
+      answer: "Trap",
+      why: "Unencrypted HTTP download of an '.msi' installer from an unofficial '.co' domain."
+    },
+    {
+      context: "Checking Vercel deployment dashboard",
+      url: "https://vercel.com",
+      answer: "Safe",
+      why: "Official Vercel platform domain ('vercel.com')."
+    },
+    {
+      context: "Instagram copyright infringement appeal link",
+      url: "https://badge-review.net",
+      answer: "Trap",
+      why: "Classic social media account takeover lure hosted on 'badge-review.net'."
+    },
+    {
+      context: "Accessing Splunk Cloud search head",
+      url: "https://splunkcloud.com",
+      answer: "Safe",
+      why: "Official Splunk Cloud tenant subdomain under 'splunkcloud.com'."
+    },
+    {
+      context: "Browser address bar showing local file execution",
+      url: "file:///C:/Users/Public/Downloads/Invoice_2026.html",
+      answer: "Trap",
+      why: "Opening a downloaded local '.html' file via 'file:///' is a hallmark of HTML smuggling phishing pages."
+    },
+    {
+      context: "Checking Mozilla MDN Web Security headers guide",
+      url: "https://mozilla.org",
+      answer: "Safe",
+      why: "Official Mozilla Developer Network domain ('mozilla.org')."
+    },
+    {
+      context: "Citibank wire transfer confirmation link",
+      url: "https://citi.com",
+      answer: "Safe",
+      why: "Official Citibank online banking domain ('citi.com')."
+    },
+    {
+      context: "Telegram Desktop verification message link",
+      url: "https://telegram-security-bot.com",
+      answer: "Trap",
+      why: "Unofficial domain ('telegram-security-bot.com') attempting to steal Telegram login codes; the real domain is 'telegram.org'."
+    },
+    {
+      context: "Signing into PagerDuty on-call schedule",
+      url: "https://pagerduty.com",
+      answer: "Safe",
+      why: "Official PagerDuty workspace subdomain ('pagerduty.com')."
+    },
+    {
+      context: "Google Workspace storage quota upgrade link",
+      url: "https://storage-expand.org",
+      answer: "Trap",
+      why: "Subdomain spoofing: the actual domain is 'storage-expand.org', not 'google.com'."
+    },
+    {
+      context: "Checking Kali Linux official tools documentation",
+      url: "https://kali.org",
+      answer: "Safe",
+      why: "Official Kali Linux domain ('kali.org')."
+    },
+    {
+      context: "Discord Nitro free gift link from a DM",
+      url: "https://dlscord.com",
+      answer: "Trap",
+      why: "Typosquatting: 'dlscord.com' uses a lowercase 'L' instead of 'i' to steal Discord tokens."
+    },
+    {
+      context: "Accessing MongoDB Atlas cloud database console",
+      url: "https://mongodb.com",
+      answer: "Safe",
+      why: "Official MongoDB Atlas cloud domain ('mongodb.com')."
+    },
+    {
+      context: "American Express card suspension alert link",
+      url: "https://americanexpress.com",
+      answer: "Safe",
+      why: "Official American Express login domain ('americanexpress.com')."
+    },
+    {
+      context: "OneDrive shared spreadsheet link with raw IP port",
+      url: "http://45.133.1",
+      answer: "Trap",
+      why: "Unencrypted HTTP connection to a raw IP address on port 8080 impersonating OneDrive."
+    },
+    {
+      context: "Checking Postman API platform workspace",
+      url: "https://postman.co",
+      answer: "Safe",
+      why: "Official Postman web workspace domain ('postman.co')."
+    },
+    {
+      context: "Coinbase account withdrawal freeze link",
+      url: "https://coinbase-support-desk.com",
+      answer: "Trap",
+      why: "Unofficial domain ('coinbase-support-desk.com') instead of 'coinbase.com'."
+    },
+    {
+      context: "Signing into Duo Security Admin Panel",
+      url: "https://duosecurity.com",
+      answer: "Safe",
+      why: "Official Cisco Duo administrative console subdomain ('duosecurity.com')."
+    },
+    {
+      context: "Blob URI credential harvesting page",
+      url: "blob:https://evil-site.net",
+      answer: "Trap",
+      why: "A 'blob:' URI generated in browser memory by a malicious script to evade static URL blocklists."
+    },
+    {
+      context: "Checking GitLab repository merge requests",
+      url: "https://gitlab.com",
+      answer: "Safe",
+      why: "Official GitLab SaaS domain ('gitlab.com')."
+    },
+    {
+      context: "WeTransfer file download link from unknown sender",
+      url: "https://file-gateway.net",
+      answer: "Trap",
+      why: "Subdomain spoofing: the actual registered domain is 'file-gateway.net', not 'wetransfer.com'."
+    },
+    {
+      context: "Accessing Twilio console messaging logs",
+      url: "https://twilio.com",
+      answer: "Safe",
+      why: "Official Twilio console domain ('twilio.com')."
+    },
+    {
+      context: "Steam gaming account trade offer link",
+      url: "https://steamcommunity.com",
+      answer: "Safe",
+      why: "Official Valve Steam Community domain ('steamcommunity.com')."
+    },
+    {
+      context: "Fake Steam community trade link",
+      url: "https://steamcommunlty.com",
+      answer: "Trap",
+      why: "Typosquatting: 'steamcommunlty.com' swaps 'i' for 'l' to hijack Steam accounts."
+    },
+    {
+      context: "Checking Sentry application error tracking",
+      url: "https://sentry.io",
+      answer: "Safe",
+      why: "Official Sentry SaaS tenant subdomain ('sentry.io')."
+    },
+    {
+      context: "Microsoft Authenticator MFA reset link",
+      url: "https://microsoft.com",
+      answer: "Safe",
+      why: "Official Microsoft My Sign-Ins security management portal ('microsoft.com')."
+    },
+    {
+      context: "Fake Microsoft MFA security info portal",
+      url: "https://mysignins-microsoft.com",
+      answer: "Trap",
+      why: "Hyphenated lookalike domain ('mysignins-microsoft.com') instead of a true '.microsoft.com' subdomain."
+    },
+    {
+      context: "Checking Linear engineering issue tracker",
+      url: "https://linear.app",
+      answer: "Safe",
+      why: "Official Linear domain ('linear.app')."
+    },
+    {
+      context: "UPS delivery address update SMS link",
+      url: "https://com-track-delivery.info",
+      answer: "Trap",
+      why: "The real domain is 'com-track-delivery.info', not 'ups.com'."
+    },
+    {
+      context: "Accessing Cloudflare Zero Trust dashboard",
+      url: "https://cloudflare.com",
+      answer: "Safe",
+      why: "Official Cloudflare Zero Trust portal under 'cloudflare.com'."
+    },
+    {
+      context: "Open redirect chained through LinkedIn",
+      url: "https://linkedin.com",
+      answer: "Trap",
+      why: "Abuses LinkedIn's redirect parameter to forward victims to an external '.xyz' credential harvester."
+    },
+    {
+      context: "Checking HubSpot CRM contacts",
+      url: "https://hubspot.com",
+      answer: "Safe",
+      why: "Official HubSpot application domain ('hubspot.com')."
+    },
+    {
+      context: "Fake Zoom enterprise SSO login",
+      url: "https://meeting-auth.com",
+      answer: "Trap",
+      why: "Subdomain spoofing: the registered domain is 'meeting-auth.com', not 'zoom.us'."
+    },
+    {
+      context: "Downloading 7-Zip file archiver",
+      url: "https://7-zip.org",
+      answer: "Safe",
+      why: "Official 7-Zip project domain ('7-zip.org')."
+    },
+    {
+      context: "Fake 7-Zip download from search ad",
+      url: "https://7zip-windows-download.net",
+      answer: "Trap",
+      why: "Malvertising lookalike domain ('7zip-windows-download.net') serving trojanized installers."
+    },
+    {
+      context: "Checking Asana team project timeline",
+      url: "https://asana.com",
+      answer: "Safe",
+      why: "Official Asana web application domain ('asana.com')."
+    },
+    {
+      context: "URL using hexadecimal IP encoding to hide destination",
+      url: "http://127.0.0",
+      answer: "Trap",
+      why: "Hexadecimal IP obfuscation ('0x7f000001' = 127.0.0.1) is used to bypass naive URL filters and confuse users."
+    }
+  ],
+  auth: [
+      {
+      prompt: "A summer marketing intern submits a ticket requesting Domain Admin privileges so they can install Adobe Illustrator on their laptop.",
+      options: [
+        "Deny and have IT deploy Adobe Illustrator via self-service MDM",
+        "Grant temporary Domain Admin for 30 days",
+        "Share the IT helpdesk admin password in Slack",
+        "Add the intern to the Enterprise Admins group"
+      ],
+      answer: "Deny and have IT deploy Adobe Illustrator via self-service MDM",
+      why: "Least privilege forbids granting Domain Admin rights for routine software installations; use managed app deployment instead."
+    },
+    {
+      prompt: "An engineer transfers from the Cloud Infrastructure team to Product Marketing. What should happen to their AWS production IAM permissions?",
+      options: [
+        "Revoke all AWS infrastructure permissions immediately upon role transfer",
+        "Leave them active in case Cloud Infra needs help later",
+        "Convert their IAM role to read-only across all prod databases",
+        "Wait until next year's annual audit to review them"
+      ],
+      answer: "Revoke all AWS infrastructure permissions immediately upon role transfer",
+      why: "Privilege creep occurs when old permissions linger after internal job transfers; access must match current job duties."
+    },
+    {
+      prompt: "A developer asks to both write production payment code AND approve their own pull requests for deployment without peer review.",
+      options: [
+        "Deny and enforce Separation of Duties requiring independent peer approval",
+        "Approve if the developer promises to test locally",
+        "Disable branch protection rules on weekends",
+        "Allow self-approval for changes under 50 lines"
+      ],
+      answer: "Deny and enforce Separation of Duties requiring independent peer approval",
+      why: "Separation of Duties prevents a single individual from unilaterally introducing malicious or unreviewed code into production."
+    },
+    {
+      prompt: "A third-party HVAC contractor needs remote access to view building thermostat telemetry on an isolated IoT VLAN for 2 weeks.",
+      options: [
+        "Provision a time-bound, MFA-protected account scoped strictly to the IoT VLAN",
+        "Give them a permanent corporate Active Directory domain account",
+        "Open RDP port 3389 directly to the internet",
+        "Share a generic vendor password used by all contractors"
+      ],
+      answer: "Provision a time-bound, MFA-protected account scoped strictly to the IoT VLAN",
+      why: "Vendor access must be uniquely attributable, time-bound, MFA-enforced, and segmented to the exact system needed."
+    },
+    {
+      prompt: "Four SOC analysts share a single 'soc_admin@company.com' login for the EDR console because individual licenses cost extra.",
+      options: [
+        "Enforce individual named user accounts for accountability and audit trails",
+        "Approve as long as they change the shared password quarterly",
+        "Store the shared password in a pinned Slack message",
+        "Disable MFA on the shared account so everyone can log in easily"
+      ],
+      answer: "Enforce individual named user accounts for accountability and audit trails",
+      why: "Shared accounts destroy non-repudiation, making it impossible to trace who performed an action during an audit or breach."
+    },
+    {
+      prompt: "An employee is terminated involuntarily at 10:00 AM. When should their SSO, VPN, email, and badge access be revoked?",
+      options: [
+        "Immediately prior to or at the exact moment of termination",
+        "At 5:00 PM at the end of the business day",
+        "After the employee returns their laptop by mail next week",
+        "During the monthly HR roster cleanup"
+      ],
+      answer: "Immediately prior to or at the exact moment of termination",
+      why: "Immediate deprovisioning prevents disgruntled insiders from deleting data, exfiltrating files, or sabotaging systems."
+    },
+    {
+      prompt: "A junior analyst asks for permanent write access to the production SIEM index retention settings so they can tweak dashboards.",
+      options: [
+        "Grant read/dashboard-builder access only, keeping admin retention settings restricted",
+        "Grant full SIEM administrator privileges",
+        "Disable audit logging of SIEM configuration changes",
+        "Give them root SSH access to the SIEM indexer"
+      ],
+      answer: "Grant read/dashboard-builder access only, keeping admin retention settings restricted",
+      why: "Granting only the permissions needed to build dashboards protects log integrity from accidental or malicious tampering."
+    },
+    {
+      prompt: "Your company creates two emergency 'Break-Glass' Global Admin cloud accounts in case the primary SSO provider goes down.",
+      options: [
+        "Store hardware security keys in a physical safe, exclude from normal daily use, and alert on any login",
+        "Assign them to senior engineers for everyday administrative tasks",
+        "Use a simple memorable password without MFA so anyone can type it fast",
+        "Save the credentials in a public company wiki page"
+      ],
+      answer: "Store hardware security keys in a physical safe, exclude from normal daily use, and alert on any login",
+      why: "Break-glass accounts must be tightly secured, never used for daily work, and trigger high-severity alerts whenever accessed."
+    },
+    {
+      prompt: "A sales manager requests access to view all HR salary spreadsheets across the entire company to benchmark their team.",
+      options: [
+        "Deny and ask HR to provide anonymized market benchmark ranges instead",
+        "Share the master HR payroll folder with the sales manager",
+        "Grant read-only access to the entire HR shared drive",
+        "Email the raw payroll CSV file to the manager"
+      ],
+      answer: "Deny and ask HR to provide anonymized market benchmark ranges instead",
+      why: "Need-to-know and data minimization protect sensitive PII and compensation records from unauthorized exposure."
+    },
+    {
+      prompt: "An application needs to read objects from one specific S3 bucket (`prod-invoices-2026`). Which IAM policy follows best practice?",
+      options: [
+        "Allow `s3:GetObject` scoped strictly to `arn:aws:s3:::prod-invoices-2026/*`",
+        "Attach the managed `AmazonS3FullAccess` policy to the app role",
+        "Allow `s3:*` on `Resource: *`",
+        "Make the S3 bucket public so no IAM keys are needed"
+      ],
+      answer: "Allow `s3:GetObject` scoped strictly to `arn:aws:s3:::prod-invoices-2026/*`",
+      why: "Scoping both the action (`GetObject`) and resource ARN enforces strict least privilege."
+    },
+    {
+      prompt: "A user requests an exception to bypass MFA on their corporate email because they frequently travel to areas with weak cell signal.",
+      options: [
+        "Deny MFA bypass and issue a phishing-resistant FIDO2 hardware key or offline TOTP authenticator",
+        "Disable MFA on their account permanently",
+        "Switch their MFA to SMS text messages only",
+        "Allow password-only login from mobile devices"
+      ],
+      answer: "Deny MFA bypass and issue a phishing-resistant FIDO2 hardware key or offline TOTP authenticator",
+      why: "FIDO2 security keys and TOTP authenticator apps work completely offline without cellular service."
+    },
+    {
+      prompt: "During a quarterly user access review, a department head rubber-stamps 'Approve All' for 85 employees in 12 seconds.",
+      options: [
+        "Flag the review as invalid and require meaningful verification of privileged and terminated roles",
+        "Accept the sign-off since the form was submitted on time",
+        "Automatically renew all permissions for another 2 years",
+        "Cancel future access reviews to save managers time"
+      ],
+      answer: "Flag the review as invalid and require meaningful verification of privileged and terminated roles",
+      why: "Rubber-stamping undermines access certification controls and allows stale privileges to persist."
+    },
+    {
+      prompt: "A database administrator asks to also hold the role of Security Auditor who reviews database access logs.",
+      options: [
+        "Deny so no administrator audits their own privileged activity",
+        "Approve to streamline compliance reporting",
+        "Allow as long as logs are exported monthly",
+        "Grant auditor rights only on weekends"
+      ],
+      answer: "Deny so no administrator audits their own privileged activity",
+      why: "Separation of Duties requires independent oversight so privileged admins cannot conceal unauthorized actions."
+    },
+    {
+      prompt: "An employee wants to connect a free third-party AI note-taker app to their corporate Google Workspace, requesting full read/write access to all emails and Drive files.",
+      options: [
+        "Block unapproved OAuth apps and route the request through vendor security review",
+        "Let every employee approve whatever OAuth scopes they want",
+        "Approve it if the app has a polished website",
+        "Disable OAuth consent restrictions tenant-wide"
+      ],
+      answer: "Block unapproved OAuth apps and route the request through vendor security review",
+      why: "Unvetted OAuth apps with broad scopes create shadow-IT data exposure and supply-chain breach risks."
+    },
+    {
+      prompt: "A senior Linux engineer needs root privileges on production servers for a 2-hour database migration.",
+      options: [
+        "Grant Just-In-Time (JIT) privileged access that automatically expires after 2 hours",
+        "Add their user permanently to the root group",
+        "Give them the shared root password to keep in their notes",
+        "Disable sudo password prompts permanently"
+      ],
+      answer: "Grant Just-In-Time (JIT) privileged access that automatically expires after 2 hours",
+      why: "Just-In-Time elevation eliminates standing privileges and shrinks the window of exposure if an account is compromised."
+    },
+    {
+      prompt: "A new hire starts on Monday in Customer Support. What is the cleanest, safest way to assign their application permissions?",
+      options: [
+        "Assign them to the standard 'Customer_Support_Tier1' RBAC group",
+        "Clone the permissions of a senior support lead who previously worked in Billing",
+        "Grant broad access first and remove unused apps later",
+        "Copy permissions from a random employee in the same office"
+      ],
+      answer: "Assign them to the standard 'Customer_Support_Tier1' RBAC group",
+      why: "Role-Based Access Control (RBAC) ensures consistent baseline permissions without copying accumulated privilege creep."
+    },
+    {
+      prompt: "A finance clerk submits a request to both create new vendor bank profiles AND approve wire disbursements over $10,000.",
+      options: [
+        "Deny and split vendor onboarding from payment approval across two separate roles",
+        "Approve for trusted employees with over 5 years tenure",
+        "Allow if transaction limits stay under $50,000",
+        "Disable dual-control checks during quarter-end"
+      ],
+      answer: "Deny and split vendor onboarding from payment approval across two separate roles",
+      why: "Splitting vendor creation and payment authorization prevents internal invoice fraud."
+    },
+    {
+      prompt: "An automated CI/CD deployment pipeline needs to push container images to AWS ECR. Should it use a human developer's IAM user credentials?",
+      options: [
+        "No, use short-lived OIDC federation tokens or a dedicated least-privilege service role",
+        "Yes, using a senior developer's personal access keys is easiest",
+        "Yes, if the developer shares their MFA code with the build server",
+        "Store root AWS credentials inside the Git repository"
+      ],
+      answer: "No, use short-lived OIDC federation tokens or a dedicated least-privilege service role",
+      why: "Workload identity federation (OIDC) avoids long-lived static credentials and decouples automation from human accounts."
+    },
+    {
+      prompt: "A remote worker asks to use their personal, unmanaged home Windows PC to download customer PII spreadsheets via webmail.",
+      options: [
+        "Block downloads on unmanaged devices via Conditional Access and require a compliant corporate endpoint",
+        "Allow downloads as long as they promise to delete the files later",
+        "Email the spreadsheets to their personal Gmail so they can work offline",
+        "Disable Conditional Access device compliance checks"
+      ],
+      answer: "Block downloads on unmanaged devices via Conditional Access and require a compliant corporate endpoint",
+      why: "Unmanaged personal computers lack corporate EDR, disk encryption, and DLP controls."
+    },
+    {
+      prompt: "An old service account (`svc_legacy_report`) has not authenticated in 190 days, and nobody knows which app owns it.",
+      options: [
+        "Disable the account first, monitor for any breakage, and decommission it if unused",
+        "Leave it enabled indefinitely with its original password",
+        "Add it to Domain Admins to prevent permission errors",
+        "Delete all audit logs referencing the account"
+      ],
+      answer: "Disable the account first, monitor for any breakage, and decommission it if unused",
+      why: "Disabling dormant accounts neutralizes takeover risk while allowing safe rollback before permanent deletion."
+    },
+    {
+      prompt: "A helpdesk technician receives a chat message from an unverified account claiming to be the CTO asking for a temporary password reset.",
+      options: [
+        "Verify the requester's identity via live video call or registered callback number before taking action",
+        "Reset the password immediately and paste it into the chat",
+        "Disable MFA on the CTO's account to save time",
+        "Send a password reset link to an external email address"
+      ],
+      answer: "Verify the requester's identity via live video call or registered callback number before taking action",
+      why: "Strict identity verification stops helpdesk social engineering impersonation attacks."
+    },
+    {
+      prompt: "A project team requests a shared network folder where all 15 members have 'Full Control' permissions, including changing folder ACLs.",
+      options: [
+        "Grant 'Modify' (read/write) to team members and restrict 'Full Control' (ACL changes) to IT admins",
+        "Grant 'Full Control' to everyone so users can manage permissions themselves",
+        "Set the share permissions to 'Everyone: Full Control'",
+        "Disable NTFS permissions on the file server"
+      ],
+      answer: "Grant 'Modify' (read/write) to team members and restrict 'Full Control' (ACL changes) to IT admins",
+      why: "'Modify' lets users create and edit files without allowing them to lock out administrators or alter security ACLs."
+    },
+    {
+      prompt: "An employee goes on a 3-month medical/parental leave of absence. What should happen to their active VPN and SSO sessions?",
+      options: [
+        "Temporarily suspend account sign-ins and revoke active sessions until their return date",
+        "Leave VPN and corporate email active on all personal devices",
+        "Share their login credentials with a coworker covering their workload",
+        "Delete their user profile and all historical emails permanently"
+      ],
+      answer: "Temporarily suspend account sign-ins and revoke active sessions until their return date",
+      why: "Suspending accounts during extended leaves prevents unmonitored credential compromise while preserving data for their return."
+    },
+    {
+      prompt: "A developer stores database connection strings inside an unencrypted `.env` file committed to an internal Git repo accessible to all 400 employees.",
+      options: [
+        "Rotate the credentials immediately, remove them from Git history, and move them to a Secrets Manager",
+        "Leave them in Git since only internal employees can see the repo",
+        "Encode the password in Base64 inside the `.env` file",
+        "Rename the file from `.env` to `config.bak`"
+      ],
+      answer: "Rotate the credentials immediately, remove them from Git history, and move them to a Secrets Manager",
+      why: "Secrets belong in dedicated secret vaults with access auditing, never in source control."
+    },
+    {
+      prompt: "Your organization enforces passwordless FIDO2 passkeys for all corporate SSO logins. A user asks if they still need a complex 20-character password.",
+      options: [
+        "No, FIDO2 passkeys use cryptographic public-key authentication and eliminate password reuse/phishing",
+        "Yes, they must type a 20-character password every 15 minutes",
+        "No, they should use a 4-digit PIN shared across all websites",
+        "Yes, passwords are always stronger than hardware-backed cryptography"
+      ],
+      answer: "No, FIDO2 passkeys use cryptographic public-key authentication and eliminate password reuse/phishing",
+      why: "FIDO2/WebAuthn binds cryptographic keys to the exact origin domain, stopping credential phishing completely."
+    },
+    {
+      prompt: "A security analyst needs to inspect a suspicious phishing attachment safely. Should they open it using their daily corporate email account on their primary laptop?",
+      options: [
+        "No, detonate and inspect it inside an isolated malware analysis sandbox VM",
+        "Yes, opening it in Outlook with admin rights is completely safe",
+        "Yes, as long as Wi-Fi is turned off after clicking",
+        "Forward it to coworkers to see if it opens on their machines"
+      ],
+      answer: "No, detonate and inspect it inside an isolated malware analysis sandbox VM",
+      why: "Never open suspected malware on a production workstation or privileged account."
+    },
+    {
+      prompt: "An external auditor asks for read-only access to view AWS CloudTrail logs and IAM configurations for 1 week.",
+      options: [
+        "Assign the built-in `SecurityAudit` read-only role with a 7-day expiration and MFA requirement",
+        "Grant `AdministratorAccess` so the auditor doesn't hit permission errors",
+        "Export all IAM keys and email them to the auditor",
+        "Create a permanent IAM user without MFA"
+      ],
+      answer: "Assign the built-in `SecurityAudit` read-only role with a 7-day expiration and MFA requirement",
+      why: "Read-only audit roles give full configuration visibility without allowing any resource modifications."
+    },
+    {
+      prompt: "A marketing coordinator asks for permission to publish posts directly to the company's official X/LinkedIn accounts without approval workflows.",
+      options: [
+        "Enforce a two-person review/approval workflow in the social management platform with MFA",
+        "Share the social media passwords in a Google Doc",
+        "Disable 2FA so multiple team members can log in smoothly",
+        "Allow unreviewed posting from personal phones"
+      ],
+      answer: "Enforce a two-person review/approval workflow in the social management platform with MFA",
+      why: "Corporate social accounts are prime targets for account takeover and brand reputational damage."
+    },
+    {
+      prompt: "A Linux server administrator configures SSH login on a public-facing bastion host. Which authentication configuration is safest?",
+      options: [
+        "Key-based SSH authentication + MFA, with `PermitRootLogin no` and `PasswordAuthentication no`",
+        "Allowing root password login over SSH port 22",
+        "Using the same SSH private key without a passphrase across 50 servers",
+        "Disabling host key verification globally"
+      ],
+      answer: "Key-based SSH authentication + MFA, with `PermitRootLogin no` and `PasswordAuthentication no`",
+      why: "Disabling password authentication and direct root SSH login eliminates automated SSH brute-force attacks."
+    },
+    {
+      prompt: "A customer support agent requests permission to export the entire 2-million-row customer database to CSV to troubleshoot one user's billing issue.",
+      options: [
+        "Deny bulk export and limit the support portal to single-record customer lookups",
+        "Allow full database CSV exports for all support agents",
+        "Give the agent direct SQL `SELECT *` access to production",
+        "Disable DLP alerts on CSV downloads"
+      ],
+      answer: "Deny bulk export and limit the support portal to single-record customer lookups",
+      why: "Restricting bulk data exports dramatically limits the blast radius if a support agent's account is compromised."
+    },
+    {
+      prompt: "An employee leaves their unlocked corporate laptop unattended at an airport gate while boarding.",
+      options: [
+        "Configure automatic screen lock after 2–5 minutes of inactivity and enforce full-disk encryption",
+        "Leave the screen unlocked so airport security can inspect it",
+        "Disable BitLocker/FileVault to speed up boot times",
+        "Write the login password on a sticky note under the laptop"
+      ],
+      answer: "Configure automatic screen lock after 2–5 minutes of inactivity and enforce full-disk encryption",
+      why: "Short inactivity screen-lock timeouts paired with full-disk encryption protect physical endpoints when unattended or stolen."
+    },
+    {
+      prompt: "A developer asks why their production Kubernetes pod is blocked from running as `UID 0` (root) by Pod Security Standards.",
+      options: [
+        "Running containers as non-root reduces container escape and host filesystem compromise risk",
+        "Kubernetes does not support Linux user IDs",
+        "Running as root slows down HTTP JSON parsing",
+        "Non-root containers automatically encrypt all network packets"
+      ],
+      answer: "Running containers as non-root reduces container escape and host filesystem compromise risk",
+      why: "Running containers as unprivileged users limits damage if an attacker exploits a vulnerability inside the container."
+    },
+    {
+      prompt: "Your company acquires a smaller startup and wants to connect both corporate networks immediately via an unrestricted site-to-site VPN tunnel.",
+      options: [
+        "Isolate the acquired network first, run security assessments, and allow only explicitly required ports",
+        "Bridge both networks completely on Day 1 so everyone can share files",
+        "Import all startup users directly into Domain Admins",
+        "Turn off firewalls between the two networks"
+      ],
+      answer: "Isolate the acquired network first, run security assessments, and allow only explicitly required ports",
+      why: "M&A integrations are a major source of inherited breaches; segment first and verify security posture before connecting."
+    },
+    {
+      prompt: "A team lead wants to give all 30 developers `Owner` permissions on the shared production cloud subscription to avoid filing IAM tickets.",
+      options: [
+        "Use Infrastructure-as-Code (Terraform) pull requests with automated policy checks instead of manual Owner access",
+        "Grant `Owner` to all developers to boost velocity",
+        "Share one root cloud login across the engineering team",
+        "Disable CloudTrail alerts on IAM changes"
+      ],
+      answer: "Use Infrastructure-as-Code (Terraform) pull requests with automated policy checks instead of manual Owner access",
+      why: "Automating cloud changes via peer-reviewed IaC pipelines provides speed without giving humans standing production admin rights."
+    },
+    {
+      prompt: "A SaaS vendor requests admin-level API access to your company directory to sync employee profile photos.",
+      options: [
+        "Scope the API token strictly to read-only basic profile attributes (`User.ReadBasic.All`)",
+        "Grant `Directory.ReadWrite.All` so the sync never fails",
+        "Give the vendor a Global Administrator account",
+        "Export your entire Active Directory database to the vendor weekly"
+      ],
+      answer: "Scope the API token strictly to read-only basic profile attributes (`User.ReadBasic.All`)",
+      why: "Third-party integrations should receive only the minimal read-only attributes required for their function."
+    },
+    {
+      prompt: "An employee reports receiving an unexpected MFA prompt while they are asleep, and denies it. Should you also force a password reset?",
+      options: [
+        "Yes, an unexpected MFA prompt proves the attacker already has the user's valid password",
+        "No, denying the prompt means the password is still secret",
+        "Only if they receive more than 50 prompts",
+        "Disable MFA so the prompts stop waking them up"
+      ],
+      answer: "Yes, an unexpected MFA prompt proves the attacker already has the user's valid password",
+      why: "MFA only triggers after primary password verification succeeds—meaning the password is already compromised."
+    },
+    {
+      prompt: "A compliance policy requires encrypting all sensitive customer data 'at rest' and 'in transit'. Which combination satisfies both?",
+      options: [
+        "AES-256 disk/database encryption at rest + TLS 1.2/1.3 for network connections in transit",
+        "Base64 encoding at rest + plain HTTP in transit",
+        "ZIP password protection at rest + Telnet in transit",
+        "MD5 hashing at rest + FTP in transit"
+      ],
+      answer: "AES-256 disk/database encryption at rest + TLS 1.2/1.3 for network connections in transit",
+      why: "Modern symmetric encryption (AES-256) protects stored data, while TLS protects data moving over networks."
+    },
+    {
+      prompt: "A new mobile app feature asks users for permission to access Contacts, Microphone, and Precise GPS Location just to scan a QR code.",
+      options: [
+        "Deny unnecessary permissions and request Camera access only",
+        "Request all device permissions upfront in case they are needed later",
+        "Silently collect GPS data in the background",
+        "Store contact lists on an unencrypted public server"
+      ],
+      answer: "Deny unnecessary permissions and request Camera access only",
+      why: "Data minimization and least privilege apply to mobile app permissions as well as enterprise accounts."
+    },
+    {
+      prompt: "An administrator wants to configure password policies following modern NIST SP 800-63B guidelines. Which rule aligns best?",
+      options: [
+        "Enforce minimum length (12 to 15+ chars), screen against breached password lists, and avoid arbitrary 60-day forced rotations",
+        "Force users to change passwords every 30 days with mandatory symbols that encourage predictable patterns",
+        "Limit passwords to a maximum of 8 characters",
+        "Allow passwords like `Password123!` as long as they change monthly"
+      ],
+      answer: "Enforce minimum length (12 to 15+ chars), screen against breached password lists, and avoid arbitrary 60-day forced rotations",
+      why: "NIST guidelines favor long passphrases, breached-password screening, and MFA over frequent forced resets."
+    },
+    {
+      prompt: "A contractor's 6-month engagement ends today, but their manager says they 'might' rehire them next month and asks to keep their account active.",
+      options: [
+        "Disable the contractor's account today on schedule and re-provision if a new contract is signed",
+        "Leave the account active for 60 days just in case",
+        "Convert the account to a shared team login",
+        "Remove MFA so the contractor can check email occasionally"
+      ],
+      answer: "Disable the contractor's account today on schedule and re-provision if a new contract is signed",
+      why: "Active accounts with no active contract or business justification are high-risk orphaned accounts."
+    },
+    {
+      prompt: "A production web server needs to send transactional emails via an external SMTP API. Where should the API key be injected at runtime?",
+      options: [
+        "Loaded securely at runtime from a cloud Secrets Manager / Vault into memory",
+        "Hardcoded directly in the frontend JavaScript bundle",
+        "Committed in plaintext inside `settings.py` on GitHub",
+        "Passed as a visible URL query parameter"
+      ],
+      answer: "Loaded securely at runtime from a cloud Secrets Manager / Vault into memory",
+      why: "Runtime secret injection keeps credentials out of source code, container images, and client browsers."
+    },
+    {
+      prompt: "A security team notices that 95% of employees have local administrator rights on their Windows laptops.",
+      options: [
+        "Remove standing local admin rights and deploy an Endpoint Privilege Management (EPM) elevation tool",
+        "Leave local admin enabled so nobody calls the helpdesk",
+        "Disable User Account Control (UAC) prompts across all laptops",
+        "Give everyone Domain Admin rights too for consistency"
+      ],
+      answer: "Remove standing local admin rights and deploy an Endpoint Privilege Management (EPM) elevation tool",
+      why: "Removing standing local admin stops most drive-by malware and ransomware from installing system-wide."
+    },
+    {
+      prompt: "A developer asks for production database write access to manually fix a corrupted customer billing record.",
+      options: [
+        "Require an approved change ticket, peer-reviewed SQL script, and time-boxed audited access (or automated admin tool)",
+        "Give the developer permanent `db_owner` rights on production",
+        "Let them edit production tables directly without logging",
+        "Disable database backups during manual edits"
+      ],
+      answer: "Require an approved change ticket, peer-reviewed SQL script, and time-boxed audited access (or automated admin tool)",
+      why: "Controlled, audited production changes prevent accidental data corruption and unauthorized manipulation."
+    },
+    {
+      prompt: "An employee wants to forward all their work emails automatically to their personal Gmail address so they can read them on their home tablet.",
+      options: [
+        "Block automatic external email forwarding via transport rules and require approved mobile MDM apps",
+        "Allow automatic forwarding for all staff",
+        "Approve if the employee uses a strong Gmail password",
+        "Disable DLP scanning on forwarded emails"
+      ],
+      answer: "Block automatic external email forwarding via transport rules and require approved mobile MDM apps",
+      why: "Auto-forwarding corporate email to personal accounts causes uncontrolled data leakage and mimics BEC persistence rules."
+    },
+    {
+      prompt: "Your security operations team uses a dedicated Privileged Access Workstation (PAW) model for Tier-0 Domain Admins.",
+      options: [
+        "Block internet web browsing and email on PAWs, using them strictly for administrative tasks",
+        "Allow admins to check personal email and browse social media on their PAWs",
+        "Use PAWs as general-purpose conference room presentation laptops",
+        "Disable EDR on PAWs for maximum performance"
+      ],
+      answer: "Block internet web browsing and email on PAWs, using them strictly for administrative tasks",
+      why: "Isolating Tier-0 administration from phishing and web-borne malware protects the keys to the kingdom."
+    },
+    {
+      prompt: "A cloud storage bucket holds public marketing brochures alongside private unreleased financial earnings PDFs.",
+      options: [
+        "Separate public and confidential data into distinct buckets with strict private ACLs on sensitive data",
+        "Keep both in one public bucket and hide the financial PDF links",
+        "Rely on obscure file names to protect the financial PDFs",
+        "Disable bucket access logging"
+      ],
+      answer: "Separate public and confidential data into distinct buckets with strict private ACLs on sensitive data",
+      why: "Mixing public and confidential data classifications in one container leads to accidental data exposure."
+    },
+    {
+      prompt: "An API key for a geolocation service has no IP allowlist or HTTP referrer restriction and is used in a public web frontend.",
+      options: [
+        "Restrict the public key to approved domain referrers and set strict billing/rate quotas",
+        "Leave it unrestricted since geolocation isn't a password",
+        "Replace it with your AWS root access key",
+        "Disable rate limiting so maps load faster"
+      ],
+      answer: "Restrict the public key to approved domain referrers and set strict billing/rate quotas",
+      why: "Unrestricted frontend API keys can be stolen and abused by third parties to run up massive cloud bills."
+    },
+    {
+      prompt: "A security policy classifies data into four tiers: Public, Internal, Confidential, and Restricted. Which tier applies to customer SSNs and payment card numbers?",
+      options: [
+        "Restricted (highest protection, encryption, strict access logging)",
+        "Public",
+        "Internal",
+        "Unclassified"
+      ],
+      answer: "Restricted (highest protection, encryption, strict access logging)",
+      why: "Regulated PII and PCI data require the highest classification tier and strictest technical controls."
+    },
+    {
+      prompt: "A manager asks IT to export a departing employee's entire mailbox and OneDrive before their last day without HR or Legal approval.",
+      options: [
+        "Require formal HR/Legal authorization before accessing or exporting another employee's private communications",
+        "Export the mailbox immediately upon any manager's verbal request",
+        "Give the manager the departing employee's password",
+        "Post the mailbox archive in a shared Teams channel"
+      ],
+      answer: "Require formal HR/Legal authorization before accessing or exporting another employee's private communications",
+      why: "Privacy laws and corporate governance require documented HR/Legal sign-off for employee data access."
+    },
+    {
+      prompt: "An engineering team asks if they can disable TLS certificate verification (`verify=False`) in production Python microservices to fix an internal self-signed cert error.",
+      options: [
+        "Deny and install the internal private CA root certificate into the container trust store properly",
+        "Approve `verify=False` across all production services",
+        "Downgrade all internal API calls to plain HTTP",
+        "Ignore TLS warnings permanently"
+      ],
+      answer: "Deny and install the internal private CA root certificate into the container trust store properly",
+      why: "Disabling certificate verification exposes traffic to silent Man-in-the-Middle interception."
+    }
+     ,{
+      prompt: "A remote employee asks to use a public airport Wi-Fi hotspot to access internal financial dashboards without connecting to the corporate VPN.",
+      options: [
+        "Require full-tunnel corporate VPN + MFA before allowing access to internal financial systems",
+        "Allow direct access over open airport Wi-Fi without VPN",
+        "Disable HTTPS certificate checks on public networks",
+        "Ask the employee to turn off their laptop firewall"
+      ],
+      answer: "Require full-tunnel corporate VPN + MFA before allowing access to internal financial systems",
+      why: "VPN encryption and Zero Trust device/MFA posture checks protect traffic on untrusted public networks."
+    },
+    {
+      prompt: "A junior developer requests `AdministratorAccess` on the production AWS account so they can check why an S3 bucket upload is failing.",
+      options: [
+        "Grant temporary read-only IAM policy inspection or pair with a senior engineer to debug",
+        "Attach `AdministratorAccess` permanently to their IAM user",
+        "Share the AWS root account login and MFA code",
+        "Make the S3 bucket public to test uploads"
+      ],
+      answer: "Grant temporary read-only IAM policy inspection or pair with a senior engineer to debug",
+      why: "Troubleshooting permission errors never justifies full production administrator privileges."
+    },
+    {
+      prompt: "Your company hires an external penetration testing firm for a 1-week black-box assessment of your public web apps.",
+      options: [
+        "Require a signed Rules of Engagement (RoE), scope authorization, and emergency stop contacts before testing starts",
+        "Let them test any IP range they find without written authorization",
+        "Disable all WAF and SIEM logging during the test",
+        "Give them Domain Admin credentials for a black-box test"
+      ],
+      answer: "Require a signed Rules of Engagement (RoE), scope authorization, and emergency stop contacts before testing starts",
+      why: "Written authorization and clear Rules of Engagement protect both the organization and testers legally and operationally."
+    },
+    {
+      prompt: "An executive assistant asks for the executive's corporate password so they can manage calendar invites and reply to emails.",
+      options: [
+        "Deny password sharing and configure native mailbox/calendar delegation instead",
+        "Approve password sharing between executives and assistants",
+        "Write the password down in a shared OneNote file",
+        "Disable MFA on the executive's account"
+      ],
+      answer: "Deny password sharing and configure native mailbox/calendar delegation instead",
+      why: "Native delegation provides granular access and preserves individual audit attribution without sharing passwords."
+    },
+    {
+      prompt: "A web application stores user passwords in its database using unsalted SHA-256 hashes.",
+      options: [
+        "Upgrade to a slow, salted adaptive password hashing algorithm like Argon2id or bcrypt",
+        "Keep unsalted SHA-256 since it is a valid cryptographic hash",
+        "Switch to Base64 encoding for faster logins",
+        "Store passwords in AES-encrypted reversible columns"
+      ],
+      answer: "Upgrade to a slow, salted adaptive password hashing algorithm like Argon2id or bcrypt",
+      why: "Fast general-purpose hashes like SHA-256 can be cracked at billions of guesses per second on modern GPUs."
+    },
+    {
+      prompt: "An IT administrator wants to run scheduled vulnerability scans against production servers using authenticated credentials.",
+      options: [
+        "Use a dedicated least-privilege scanner service account restricted strictly to the scanner IP",
+        "Run scans using the Enterprise Admin account",
+        "Disable authentication and rely only on unauthenticated external port checks",
+        "Store scanner credentials in a public GitHub gist"
+      ],
+      answer: "Use a dedicated least-privilege scanner service account restricted strictly to the scanner IP",
+      why: "Dedicated, IP-restricted scanner accounts minimize risk while giving accurate patch visibility."
+    },
+    {
+      prompt: "A user reports they accidentally uploaded a confidential customer list to a public ChatGPT/LLM web interface.",
+      options: [
+        "Escalate to Security/Privacy immediately, delete the chat history, and enforce DLP + enterprise zero-retention AI policies",
+        "Ignore it since AI chatbots never retain prompts",
+        "Upload the rest of the database to test if it leaks",
+        "Disable browser HTTPS logging"
+      ],
+      answer: "Escalate to Security/Privacy immediately, delete the chat history, and enforce DLP + enterprise zero-retention AI policies",
+      why: "Sensitive corporate or customer data entered into unapproved consumer AI tools constitutes unauthorized data disclosure."
+    },
+    {
+      prompt: "A startup stores all employee laptops' BitLocker recovery keys on a shared network drive accessible to 'Everyone'.",
+      options: [
+        "Move recovery keys into Entra ID / Active Directory with strict RBAC and audit logging",
+        "Save recovery keys on a USB stick taped to the server rack",
+        "Disable BitLocker encryption so recovery keys aren't needed",
+        "Email every employee's recovery key to the all-staff mailing list"
+      ],
+      answer: "Move recovery keys into Entra ID / Active Directory with strict RBAC and audit logging",
+      why: "Anyone who can read a BitLocker recovery key can decrypt a lost or stolen laptop."
+    },
+    {
+      prompt: "A mobile device management (MDM) policy blocks jailbroken or rooted smartphones from accessing corporate email and Slack.",
+      options: [
+        "Keep the block enforced because rooted/jailbroken devices bypass OS sandboxing and security controls",
+        "Allow rooted phones if the user promises to be careful",
+        "Disable MDM compliance checks on weekends",
+        "Let rooted devices sync full offline mailbox archives"
+      ],
+      answer: "Keep the block enforced because rooted/jailbroken devices bypass OS sandboxing and security controls",
+      why: "Compromised OS integrity exposes corporate tokens and cached data to malicious apps."
+    },
+    {
+      prompt: "A vendor asks for persistent VPN access into your internal corporate LAN to troubleshoot an on-prem appliance once every few months.",
+      options: [
+        "Deny always-on VPN and enable on-demand, time-limited Zero Trust access only when approved",
+        "Leave their VPN tunnel connected 24/7/365",
+        "Give them unrestricted Layer 2 access to all internal VLANs",
+        "Disable session timeouts on their VPN profile"
+      ],
+      answer: "Deny always-on VPN and enable on-demand, time-limited Zero Trust access only when approved",
+      why: "Standing vendor VPN tunnels allow third-party breaches to pivot directly into your internal network."
+    },
+    {
+      prompt: "An employee requests access to a sensitive HR investigation folder because they are friends with one of the witnesses.",
+      options: [
+        "Deny access based on strict need-to-know and conflict-of-interest principles",
+        "Grant read-only access for 24 hours",
+        "Share screenshots of the folder contents via direct message",
+        "Add them to the HR Legal group temporarily"
+      ],
+      answer: "Deny access based on strict need-to-know and conflict-of-interest principles",
+      why: "Access to confidential investigations must be restricted strictly to authorized HR/Legal personnel."
+    },
+    {
+      prompt: "A software team builds a new internal admin portal and wants to rely on 'obscure URL paths' (`/admin-secret-9921`) instead of SSO authentication.",
+      options: [
+        "Reject security through obscurity and enforce SSO + MFA + RBAC authorization on every endpoint",
+        "Approve if the URL path is at least 20 random characters long",
+        "Block search engines using `robots.txt` instead of adding login checks",
+        "Allow access from any IP without authentication"
+      ],
+      answer: "Reject security through obscurity and enforce SSO + MFA + RBAC authorization on every endpoint",
+      why: "URLs leak via browser history, Referer headers, and proxy logs; proper authentication and authorization are mandatory."
+    },
+    {
+      prompt: "A helpdesk agent asks for permission to view all users' MFA bypass codes in plain text at any time without logging.",
+      options: [
+        "Restrict MFA recovery actions to verified workflows with mandatory audit logs and user email notifications",
+        "Display plaintext MFA seeds on the helpdesk home screen",
+        "Allow unlogged MFA resets for any caller",
+        "Disable user notifications when MFA methods change"
+      ],
+      answer: "Restrict MFA recovery actions to verified workflows with mandatory audit logs and user email notifications",
+      why: "Auditing and alerting users whenever MFA changes helps detect unauthorized account takeover immediately."
+    },
+    {
+      prompt: "A company wants to retain firewall and authentication logs for incident investigations and SOC 2 compliance.",
+      options: [
+        "Forward logs centrally to an immutable/append-only SIEM repository with at least 90 days hot and 1 year archive retention",
+        "Keep logs only in local RAM on each server for 24 hours",
+        "Allow local administrators to edit or delete historical SIEM events",
+        "Turn off authentication logging to save disk space"
+      ],
+      answer: "Forward logs centrally to an immutable/append-only SIEM repository with at least 90 days hot and 1 year archive retention",
+      why: "Centralized, tamper-resistant log retention ensures evidence survives host compromise and meets compliance standards."
+    },
+    {
+      prompt: "An employee plugs a personal USB thumb drive found at a conference into their work laptop to see what files are on it.",
+      options: [
+        "Block removable USB mass storage via endpoint policy and turn the drive in to Security",
+        "Open all files on the USB drive to find the owner's contact info",
+        "Copy the USB files onto a shared company network drive",
+        "Disable antivirus scanning on removable media"
+      ],
+      answer: "Block removable USB mass storage via endpoint policy and turn the drive in to Security",
+      why: "Unknown USB drives frequently carry malware or BadUSB keystroke-injection payloads."
+    },
+    {
+      prompt: "A developer creates a new public GitHub repository for an open-source utility and asks who should have `Admin` permissions on the repo.",
+      options: [
+        "Limit `Admin` to two maintainers with mandatory hardware/app 2FA and branch protection on `main`",
+        "Give `Admin` rights to all external contributors",
+        "Disable 2FA requirements for repository maintainers",
+        "Allow direct force-pushes to the `main` branch"
+      ],
+      answer: "Limit `Admin` to two maintainers with mandatory hardware/app 2FA and branch protection on `main`",
+      why: "Protecting open-source maintainer accounts and `main` branches prevents supply-chain repository hijacking."
+    },
+    {
+      prompt: "A finance system requires dual approval for wire transfers, but one manager tries to approve a request using their subordinate's unlocked workstation.",
+      options: [
+        "Block and report as a Separation of Duties violation; approvals must come from distinct authenticated sessions",
+        "Allow it since both managers work in the same department",
+        "Disable dual-control rules when managers sit near each other",
+        "Share one approval token across the finance team"
+      ],
+      answer: "Block and report as a Separation of Duties violation; approvals must come from distinct authenticated sessions",
+      why: "Dual authorization requires two independent identities and devices to prevent single-point fraud."
+    },
+    {
+      prompt: "Your organization uses Role-Based Access Control (RBAC), and a user accumulates 14 different AD security groups over 6 years across 4 departments.",
+      options: [
+        "Perform an access recertification to strip legacy groups and align permissions strictly to their current role",
+        "Leave all 14 groups attached as a reward for seniority",
+        "Use their account as a template for new hires",
+        "Add them to Domain Admins so nothing breaks"
+      ],
+      answer: "Perform an access recertification to strip legacy groups and align permissions strictly to their current role",
+      why: "Regular recertification eliminates accumulated privilege creep over an employee's tenure."
+    },
+    {
+      prompt: "A production server requires automated nightly backups to cloud object storage. How should backup permissions be configured to protect against ransomware?",
+      options: [
+        "Use write-only/append permissions with Object Lock (immutability) so compromised servers cannot delete existing backups",
+        "Give the production server full `s3:DeleteBucket` and `s3:DeleteObject` permissions",
+        "Store backups on an unlocked SMB share mapped as drive Z: on the server",
+        "Disable versioning on the backup bucket"
+      ],
+      answer: "Use write-only/append permissions with Object Lock (immutability) so compromised servers cannot delete existing backups",
+      why: "Immutable, append-only backups ensure ransomware on a compromised host cannot wipe its own recovery points."
+    },
+    {
+      prompt: "A security analyst notices an employee logging into corporate VPN from two different continents within 10 minutes.",
+      options: [
+        "Treat as high-risk Impossible Travel, revoke active sessions, require MFA step-up/password reset, and investigate",
+        "Ignore it because VPNs always cause random IP jumps",
+        "Whitelist both countries permanently",
+        "Disable Impossible Travel detection rules"
+      ],
+      answer: "Treat as high-risk Impossible Travel, revoke active sessions, require MFA step-up/password reset, and investigate",
+      why: "Impossible travel strongly indicates stolen session cookies or compromised credentials unless verified as authorized VPN routing."
+    },
+    {
+      prompt: "A SaaS platform offers SCIM automated user provisioning integrated with your company's Identity Provider (Okta/Entra ID).",
+      options: [
+        "Enable SCIM so user onboarding, role changes, and offboarding automatically sync from your central IdP",
+        "Manage all SaaS accounts manually in spreadsheets",
+        "Leave deactivated HR employees active in downstream SaaS apps",
+        "Disable SSO and use local passwords for every SaaS tool"
+      ],
+      answer: "Enable SCIM so user onboarding, role changes, and offboarding automatically sync from your central IdP",
+      why: "SCIM automation closes the offboarding gap where terminated users retain access to downstream SaaS apps."
+    },
+    {
+      prompt: "An engineer asks to exempt a legacy Windows Server 2012 box from security patching because they are worried a reboot might break an old app.",
+      options: [
+        "Require formal risk acceptance, network micro-segmentation, compensating WAF/IPS controls, and a migration timeline",
+        "Grant a permanent verbal patch exemption with no extra controls",
+        "Expose the unpatched server directly to the internet",
+        "Disable endpoint monitoring on the legacy server"
+      ],
+      answer: "Require formal risk acceptance, network micro-segmentation, compensating WAF/IPS controls, and a migration timeline",
+      why: "Unpatchable legacy systems require documented risk sign-off, strict isolation, and compensating controls."
+    },
+    {
+      prompt: "A developer builds a customer-facing password reset feature. Which flow is most secure?",
+      options: [
+        "Generate a single-use, cryptographically random time-limited token sent to the verified email without revealing account existence",
+        "Email the user's existing password back to them in plain text",
+        "Use a predictable sequential reset ID like `/reset?id=10045`",
+        "Reset the password to `Welcome2026!` automatically"
+      ],
+      answer: "Generate a single-use, cryptographically random time-limited token sent to the verified email without revealing account existence",
+      why: "Single-use high-entropy tokens prevent token guessing and account enumeration."
+    },
+    {
+      prompt: "A new third-party SaaS vendor will process sensitive employee health and benefits data (ePHI).",
+      options: [
+        "Complete a Vendor Risk Assessment, verify SOC 2 Type II / HIPAA controls, and sign a Business Associate Agreement (BAA) before sharing data",
+        "Upload the employee spreadsheet immediately to speed up onboarding",
+        "Skip security review if the vendor offers a free trial",
+        "Send employee SSNs over unencrypted email"
+      ],
+      answer: "Complete a Vendor Risk Assessment, verify SOC 2 Type II / HIPAA controls, and sign a Business Associate Agreement (BAA) before sharing data",
+      why: "Third-party risk management and legal agreements (BAA/DPA) are required before transmitting regulated data."
+    },
+    {
+      prompt: "An administrator configures session timeout settings for an internal financial web portal.",
+      options: [
+        "Enforce short idle session timeouts (15 to 30 minutes) and absolute maximum session lifetimes requiring re-authentication",
+        "Keep user sessions logged in forever until they manually click Logout",
+        "Store permanent session tokens in `localStorage` without expiration",
+        "Disable session invalidation when a user changes their password"
+      ],
+      answer: "Enforce short idle session timeouts (15 to 30 minutes) and absolute maximum session lifetimes requiring re-authentication",
+      why: "Bounded session lifetimes limit the window of opportunity if a session token is hijacked or a terminal is left unattended."
+    },
+    {
+      prompt: "A user asks why they cannot reuse their last 10 corporate passwords when setting a new password.",
+      options: [
+        "Password history enforcement prevents cycling back to previously exposed or predictable passwords",
+        "Active Directory crashes if a password hash repeats",
+        "Old passwords use more network bandwidth",
+        "Reuse is actually recommended by security frameworks"
+      ],
+      answer: "Password history enforcement prevents cycling back to previously exposed or predictable passwords",
+      why: "Enforcing password history stops users from alternating between two favorite passwords."
+    },
+    {
+      prompt: "Your security team sets up role-based access in a multi-tenant SaaS application. What must be verified on every backend API request?",
+      options: [
+        "Server-side authorization verifying both the user's role AND that the requested record belongs to their tenant",
+        "Only check if the user has a valid login cookie",
+        "Rely on hiding unauthorized buttons in the frontend React UI",
+        "Trust the `tenant_id` sent in an unverified client header"
+      ],
+      answer: "Server-side authorization verifying both the user's role AND that the requested record belongs to their tenant",
+      why: "Enforcing tenant isolation and RBAC server-side prevents cross-tenant data leaks and privilege escalation."
+    },
+    {
+      prompt: "An employee is moving from full-time staff to a part-time external advisory role.",
+      options: [
+        "Deprovision their full-time employee account and create a separate scoped contractor/advisor account with fresh approvals",
+        "Keep their full-time internal account active indefinitely",
+        "Let them keep corporate laptop admin rights as a courtesy",
+        "Grant broad access to all internal Slack channels"
+      ],
+      answer: "Deprovision their full-time employee account and create a separate scoped contractor/advisor account with fresh approvals",
+      why: "Employment classification changes require clean account lifecycle transitions to prevent lingering insider access."
+    },
+    {
+      prompt: "A security policy prohibits using production customer databases in lower development/testing environments.",
+      options: [
+        "Use synthetic or properly anonymized/masked datasets in dev and staging environments",
+        "Copy the live production database directly to developers' laptops for realistic testing",
+        "Allow unmasked production PII in staging if developers sign a sticky note",
+        "Host the staging database without authentication"
+      ],
+      answer: "Use synthetic or properly anonymized/masked datasets in dev and staging environments",
+      why: "Dev/staging environments have weaker access controls and wider access; using production PII there creates major breach exposure."
+    },
+    {
+      prompt: "A DevOps engineer configures Kubernetes RBAC for a monitoring agent that only needs to read pod metrics.",
+      options: [
+        "Bind a narrow `ClusterRole` allowing only `get` and `list` on `pods` and `nodes`",
+        "Bind the built-in `cluster-admin` role to the monitoring service account",
+        "Grant `create` and `delete` permissions across all namespaces",
+        "Disable RBAC authorization on the API server"
+      ],
+      answer: "Bind a narrow `ClusterRole` allowing only `get` and `list` on `pods` and `nodes`",
+      why: "Scoping Kubernetes RBAC to read-only metrics prevents a compromised monitoring pod from taking over the cluster."
+    },
+    {
+      prompt: "An employee receives an email asking them to verify their corporate identity by sending a photo of their employee badge and driver's license.",
+      options: [
+        "Deny and report to Security; never send identity documents over unverified email requests",
+        "Reply with photos of both IDs immediately",
+        "Post the badge photo in a public channel to verify",
+        "Send only the driver's license photo"
+      ],
+      answer: "Deny and report to Security; never send identity documents over unverified email requests",
+      why: "Attackers use stolen badge/ID photos to impersonate employees during helpdesk social engineering calls."
+    },
+    {
+      prompt: "Your organization implements Zero Trust Network Access (ZTNA) instead of traditional flat perimeter VPN access.",
+      options: [
+        "Verify user identity, MFA, and device health continuously per application rather than trusting anyone inside the LAN",
+        "Trust every device automatically once it plugs into an office Ethernet port",
+        "Remove authentication from internal web apps",
+        "Allow unmanaged devices onto the internal corporate subnet"
+      ],
+      answer: "Verify user identity, MFA, and device health continuously per application rather than trusting anyone inside the LAN",
+      why: "Zero Trust eliminates implicit trust based on network location and enforces continuous per-session verification."
+    },
+    {
+      prompt: "A system administrator creates a local backup admin account on 200 Windows servers using the exact same password.",
+      options: [
+        "Deploy Windows LAPS (Local Administrator Password Solution) so every server has a unique, automatically rotated local admin password",
+        "Keep the same password across all 200 servers so it is easy to memorize",
+        "Store the shared password in a plaintext batch script on SYSVOL",
+        "Disable local administrator auditing"
+      ],
+      answer: "Deploy Windows LAPS (Local Administrator Password Solution) so every server has a unique, automatically rotated local admin password",
+      why: "Shared local admin passwords let an attacker who compromises one machine pivot laterally across all 200 servers."
+    },
+    {
+      prompt: "A cloud architect configures IAM policies using Attribute-Based Access Control (ABAC) tags such as `Project=Alpha` and `Env=Staging`.",
+      options: [
+        "Allow engineers to manage only resources whose tags match their assigned project and environment attributes",
+        "Let any user modify resource tags freely without restriction",
+        "Remove tag conditions from production IAM policies",
+        "Grant wildcard `*` permissions when tags are missing"
+      ],
+      answer: "Allow engineers to manage only resources whose tags match their assigned project and environment attributes",
+      why: "ABAC scales least privilege dynamically using verified identity and resource tags (provided tag modification is locked down)."
+    },
+    {
+      prompt: "An employee reports that their corporate smartphone was stolen while traveling.",
+      options: [
+        "Immediately revoke active SSO/OAuth tokens, suspend the mobile device in MDM, and issue a remote wipe",
+        "Wait 2 weeks to see if the phone is returned",
+        "Only change their desktop wallpaper",
+        "Leave email sync active so you can track who reads their messages"
+      ],
+      answer: "Immediately revoke active SSO/OAuth tokens, suspend the mobile device in MDM, and issue a remote wipe",
+      why: "Revoking tokens and wiping the MDM container protects corporate email, Slack, and authenticator sessions."
+    },
+    {
+      prompt: "A database security policy requires masking credit card numbers in customer support screens so agents only see the last 4 digits (`****-****-****-4821`).",
+      options: [
+        "Enforce server-side data masking/tokenization in the API response so full PANs are never sent to the browser",
+        "Send the full 16-digit card number to the browser and hide it with CSS stars",
+        "Log full credit card numbers in application debug files",
+        "Allow support agents to toggle full card visibility without logging"
+      ],
+      answer: "Enforce server-side data masking/tokenization in the API response so full PANs are never sent to the browser",
+      why: "Masking in the frontend UI still exposes full card numbers in browser DevTools network responses; masking must happen server-side."
+    },
+    {
+      prompt: "A team asks to disable Multi-Factor Authentication on a service account because automated scripts cannot tap a phone push prompt.",
+      options: [
+        "Replace the interactive user account with a non-interactive workload identity / certificate / managed identity with scoped permissions",
+        "Use a human user account with MFA turned off",
+        "Hardcode a static password that never expires",
+        "Allow interactive console logins from any IP for that service account"
+      ],
+      answer: "Replace the interactive user account with a non-interactive workload identity / certificate / managed identity with scoped permissions",
+      why: "Non-human workloads should use managed identities or short-lived certificates and be blocked from interactive human sign-ins."
+    },
+    {
+      prompt: "A security audit discovers 12 former employees still have active accounts in a third-party marketing SaaS tool not connected to SSO.",
+      options: [
+        "Deprovision all 12 accounts immediately, enforce SAML/OIDC SSO + SCIM, and add the tool to offboarding checklists",
+        "Leave them active until the annual license renewal",
+        "Reset their passwords to a shared team password",
+        "Ignore shadow SaaS accounts during offboarding"
+      ],
+      answer: "Deprovision all 12 accounts immediately, enforce SAML/OIDC SSO + SCIM, and add the tool to offboarding checklists",
+      why: "Unfederated SaaS tools are a frequent blind spot during offboarding; centralizing via SSO/SCIM prevents orphaned access."
+    },
+    {
+      prompt: "An engineer wants to push emergency hotfix code directly to production servers over SSH without going through Git or CI/CD.",
+      options: [
+        "Deny manual SSH code edits and use an expedited, peer-reviewed emergency CI/CD pipeline so changes remain auditable",
+        "Allow manual live edits on production servers whenever things are busy",
+        "Disable Git commit signing permanently",
+        "Turn off configuration drift detection"
+      ],
+      answer: "Deny manual SSH code edits and use an expedited, peer-reviewed emergency CI/CD pipeline so changes remain auditable",
+      why: "Even emergency hotfixes must flow through version control and peer review to prevent unreviewed regressions or backdoors."
+    },
+    {
+      prompt: "A user asks why their account was automatically locked after 5 failed login attempts within 2 minutes.",
+      options: [
+        "Account lockout thresholds slow down automated online password guessing and brute-force attacks",
+        "The server ran out of memory storing login timestamps",
+        "Lockouts only happen when Caps Lock is turned on",
+        "Account lockouts should be disabled on all public portals"
+      ],
+      answer: "Account lockout thresholds slow down automated online password guessing and brute-force attacks",
+      why: "Rate-limiting and progressive lockouts protect accounts against rapid online password brute-forcing."
+    },
+    {
+      prompt: "A compliance framework requires quarterly access reviews for all privileged roles (Domain Admins, Cloud Admins, Database Admins).",
+      options: [
+        "Require documented manager/system-owner sign-off removing any user who no longer requires privileged access",
+        "Auto-approve all privileged users every quarter without review",
+        "Let admins certify their own access without manager oversight",
+        "Skip privileged reviews if no breaches occurred that quarter"
+      ],
+      answer: "Require documented manager/system-owner sign-off removing any user who no longer requires privileged access",
+      why: "Independent periodic review of high-privilege groups is a foundational governance control in SOC 2, ISO 27001, and PCI-DSS."
+    },
+    {
+      prompt: "A developer builds an internal API that returns user profile data and asks whether authentication alone is enough.",
+      options: [
+        "No, pair authentication (who you are) with fine-grained authorization (what you are allowed to access) on every request",
+        "Yes, any logged-in user should be able to query any other user's ID",
+        "Authorization is only needed for admin dashboards",
+        "Checking authorization once at login is sufficient for all future API calls"
+      ],
+      answer: "No, pair authentication (who you are) with fine-grained authorization (what you are allowed to access) on every request",
+      why: "Authentication verifies identity, while per-request authorization prevents IDOR/BOLA horizontal and vertical privilege escalation."
+    },
+    {
+      prompt: "A company adopts a 'Clean Desk and Clear Screen' security policy across all office locations.",
+      options: [
+        "Lock screens whenever stepping away and secure printed confidential documents in locked cabinets",
+        "Leave printed payroll reports on desks overnight for convenience",
+        "Tape Wi-Fi passwords onto conference room whiteboards",
+        "Keep visitor badges uncollected at the front entrance"
+      ],
+      answer: "Lock screens whenever stepping away and secure printed confidential documents in locked cabinets",
+      why: "Physical security controls prevent shoulder surfing, tailgating theft, and exposure of printed sensitive records."
+    },
+    {
+      prompt: "An employee receives a browser prompt asking to save their corporate SSO password inside an unmanaged personal Google Chrome profile.",
+      options: [
+        "Block password saving in personal browser profiles via MDM/GPO and use the approved enterprise password manager",
+        "Save all corporate passwords in personal Chrome profiles synced to personal Gmail",
+        "Store SSO passwords in an unencrypted text file on the Desktop",
+        "Share browser profiles with family members on home computers"
+      ],
+      answer: "Block password saving in personal browser profiles via MDM/GPO and use the approved enterprise password manager",
+      why: "Personal browser sync exposes corporate passwords to home devices and commodity info-stealer malware."
+    },
+    {
+      prompt: "A security architect reviews a new microservice architecture and sees internal services communicating over plain HTTP inside the cluster.",
+      options: [
+        "Enforce mutual TLS (mTLS) so services cryptographically authenticate each other and encrypt east-west traffic",
+        "Leave all internal traffic unencrypted because firewalls stop external attackers",
+        "Use hardcoded shared API keys in URL query strings",
+        "Disable service identity certificates"
+      ],
+      answer: "Enforce mutual TLS (mTLS) so services cryptographically authenticate each other and encrypt east-west traffic",
+      why: "Zero Trust applies inside the network too: mTLS prevents lateral sniffing and spoofing between microservices."
+    },
+    {
+      prompt: "A user asks to install a cracked/pirated copy of paid video editing software on their corporate laptop to save budget.",
+      options: [
+        "Deny strictly; pirated software is a top vector for trojans/info-stealers and violates licensing compliance",
+        "Allow if the user runs a quick antivirus scan on the torrent file",
+        "Approve for creative teams only",
+        "Disable EDR temporarily while installing the crack"
+      ],
+      answer: "Deny strictly; pirated software is a top vector for trojans/info-stealers and violates licensing compliance",
+      why: "Cracked software routinely bundles backdoors and info-stealers while creating legal copyright liability."
+    },
+    {
+      prompt: "Your security team configures Conditional Access rules for corporate cloud applications.",
+      options: [
+        "Block sign-ins from anonymized proxy/Tor networks, require MFA, and enforce compliant device posture",
+        "Allow logins from any country and any unmanaged device without MFA",
+        "Exempt executive accounts from Conditional Access rules",
+        "Disable risk-based sign-in policies"
+      ],
+      answer: "Block sign-ins from anonymized proxy/Tor networks, require MFA, and enforce compliant device posture",
+      why: "Risk-based Conditional Access stops credential stuffing and token replay from anomalous networks."
+    },
+    {
+      prompt: "An employee notices a stranger tailgating behind them through a badge-controlled data center door without scanning a badge.",
+      options: [
+        "Politely challenge the individual, ask them to badge in separately, and notify Physical Security immediately",
+        "Hold the door open to be polite",
+        "Ignore it as long as the person is wearing business attire",
+        "Lend them your own employee badge for the afternoon"
+      ],
+      answer: "Politely challenge the individual, ask them to badge in separately, and notify Physical Security immediately",
+      why: "Enforcing one-badge-per-entry prevents physical tailgating breaches into restricted facilities."
+    },
+    {
+      prompt: "A security policy defines 'Data Retention and Disposal' rules for retired corporate hard drives and SSDs.",
+      options: [
+        "Perform cryptographic erasure / NIST SP 800-88 compliant sanitization or physical shredding with a Certificate of Destruction",
+        "Throw old hard drives into the regular office recycling bin",
+        "Run a quick format and resell the drives online",
+        "Leave retired drives in an unlocked storage closet"
+      ],
+      answer: "Perform cryptographic erasure / NIST SP 800-88 compliant sanitization or physical shredding with a Certificate of Destruction",
+      why: "Quick formatting leaves recoverable data; certified sanitization or destruction prevents data recovery from retired media."
+    },
+    {
+      prompt: "A senior engineer proposes giving every employee read-only access to the security incident response Slack channel during live breaches.",
+      options: [
+        "Restrict live incident war-room channels to authorized IR responders, Legal, and leadership on a need-to-know basis",
+        "Broadcast live breach indicators and compromised usernames company-wide",
+        "Post active attacker IOCs on the public company status page during triage",
+        "Invite external vendors into the confidential IR channel automatically"
+      ],
+      answer: "Restrict live incident war-room channels to authorized IR responders, Legal, and leadership on a need-to-know basis",
+      why: "Confidential incident communications prevent tipping off a potentially compromised insider or leaking sensitive legal/forensic details."
+    }
+  ]
+};
