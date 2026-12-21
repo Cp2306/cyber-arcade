@@ -41,7 +41,7 @@
 
   .container {
     width: 100%;
-    max-width: 980px;
+    max-width: 1040px;
   }
 
   header {
@@ -104,15 +104,15 @@
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.4rem;
   }
 
   .game-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 1.75rem;
+    padding: 1.65rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -144,15 +144,15 @@
 
   .game-card h2 {
     font-family: var(--mono);
-    font-size: 1.35rem;
-    margin-bottom: 0.6rem;
+    font-size: 1.32rem;
+    margin-bottom: 0.55rem;
   }
 
   .game-card p {
     color: var(--muted);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.5;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
   }
 
   .card-meta {
@@ -163,7 +163,7 @@
     font-size: 0.8rem;
     color: var(--muted);
     border-top: 1px solid var(--border);
-    padding-top: 1rem;
+    padding-top: 0.95rem;
   }
 
   .play-cta {
@@ -226,7 +226,7 @@
     border-radius: 10px;
     padding: 1.25rem;
     font-family: var(--mono);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     line-height: 1.6;
     margin-bottom: 1.5rem;
     overflow-x: auto;
@@ -246,6 +246,16 @@
   .log-line {
     color: #cbd5e1;
     word-break: break-all;
+  }
+
+  .url-bar {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    color: var(--info);
+    word-break: break-all;
+    font-size: 0.95rem;
   }
 
   .options-grid {
@@ -318,7 +328,7 @@
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
     width: 100%;
-    max-width: 980px;
+    max-width: 1040px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -359,6 +369,7 @@
   </header>
 
   <main id="homeView" class="grid">
+    <!-- TOP ROW -->
     <div class="game-card" onclick="startGame('phish')">
       <div>
         <span class="tag">EMAIL TRIAGE // 100 SCENARIOS</span>
@@ -394,6 +405,43 @@
         <span class="play-cta">LAUNCH &rarr;</span>
       </div>
     </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="game-card" onclick="startGame('port')">
+      <div>
+        <span class="tag">NETWORK &amp; PROTOCOLS // 100 SCENARIOS</span>
+        <h2>PORT//CALL</h2>
+        <p>Rapid-fire port numbers, service banners, and protocol security calls—master TCP/UDP fundamentals and risky services.</p>
+      </div>
+      <div class="card-meta">
+        <span>SHUFFLED DECK</span>
+        <span class="play-cta">LAUNCH &rarr;</span>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="startGame('url')">
+      <div>
+        <span class="tag">LINK &amp; DOMAIN INTEL // 100 SCENARIOS</span>
+        <h2>URL//TRAP</h2>
+        <p>Inspect browser address bars for subdomain tricks, lookalike domains, open redirects, and raw IP traps before clicking.</p>
+      </div>
+      <div class="card-meta">
+        <span>SHUFFLED DECK</span>
+        <span class="play-cta">LAUNCH &rarr;</span>
+      </div>
+    </div>
+
+    <div class="game-card" onclick="startGame('auth')">
+      <div>
+        <span class="tag">IAM &amp; ACCESS GOVERNANCE // 100 SCENARIOS</span>
+        <h2>AUTH//CHECK</h2>
+        <p>Make real-world access control, least-privilege, and identity governance calls across everyday workplace scenarios.</p>
+      </div>
+      <div class="card-meta">
+        <span>SHUFFLED DECK</span>
+        <span class="play-cta">LAUNCH &rarr;</span>
+      </div>
+    </div>
   </main>
 
   <section id="gameView" class="panel">
@@ -412,7 +460,7 @@
 
 <footer>
   <span><strong>CYBER//ARCADE</strong> &bull; Built for everyone in cybersecurity</span>
-  <span>300 Randomized Scenarios &bull; Zero Backend &bull; Pure Client-Side</span>
+  <span>600 Randomized Scenarios &bull; Zero Backend &bull; Pure Client-Side</span>
 </footer>
 
 <script src="questions.js"></script>
@@ -454,7 +502,7 @@ function goHome() {
 
 function startGame(mode) {
   if (typeof DATA === 'undefined' || !DATA[mode]) {
-    alert('questions.js is missing or incomplete!');
+    alert('This game deck is still being loaded into questions.js!');
     return;
   }
   state.mode = mode;
@@ -464,7 +512,10 @@ function startGame(mode) {
   const titles = {
     phish: "PHISH//BLITZ",
     breach: "BREACH//SIM",
-    log: "LOG//HUNT"
+    log: "LOG//HUNT",
+    port: "PORT//CALL",
+    url: "URL//TRAP",
+    auth: "AUTH//CHECK"
   };
 
   document.getElementById('gameTitle').textContent = titles[mode];
@@ -514,6 +565,30 @@ function renderQuestion() {
       <div class="artifact-box">
         <div class="artifact-header"><div>SOURCE: <span>${escapeHTML(q.source)}</span></div></div>
         <div class="log-line">${escapeHTML(q.log)}</div>
+      </div>
+    `;
+    options = shuffle(q.options);
+  } else if (state.mode === 'port') {
+    artifact.innerHTML = `
+      <div class="artifact-box">
+        <div class="artifact-header"><div>NETWORK &amp; PROTOCOL PROBE</div></div>
+        <div>${escapeHTML(q.prompt)}</div>
+      </div>
+    `;
+    options = shuffle(q.options);
+  } else if (state.mode === 'url') {
+    artifact.innerHTML = `
+      <div class="artifact-box">
+        <div class="artifact-header"><div>CONTEXT: <span>${escapeHTML(q.context)}</span></div></div>
+        <div class="url-bar">${escapeHTML(q.url)}</div>
+      </div>
+    `;
+    options = shuffle(["Safe", "Trap"]);
+  } else if (state.mode === 'auth') {
+    artifact.innerHTML = `
+      <div class="artifact-box">
+        <div class="artifact-header"><div>ACCESS &amp; IAM GOVERNANCE REQUEST</div></div>
+        <div>${escapeHTML(q.prompt)}</div>
       </div>
     `;
     options = shuffle(q.options);
