@@ -1333,10 +1333,12 @@ function showEndSummary(isGameOver) {
   document.getElementById('playArea').style.display = 'none';
 
   const pct = state.sprintTotal > 0 ? Math.round((state.sprintCorrect / state.sprintTotal) * 100) : 0;
-  let rank = 'C';
-  if (pct >= 90) rank = 'S';
-  else if (pct >= 80) rank = 'A';
-  else if (pct >= 70) rank = 'B';
+ let rank = 'F';
+  if (pct === 100) rank = 'S';
+  else if (pct >= 90) rank = 'A';
+  else if (pct >= 80) rank = 'B';
+  else if (pct >= 70) rank = 'C';
+  else if (pct >= 60) rank = 'D';
 
   const modeTitle = document.getElementById('gameTitle').textContent;
   const summary = document.getElementById('sprintSummary');
